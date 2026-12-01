@@ -87,6 +87,7 @@
 </head>
 <body>
 <div id="page"></div>
+<script>setTimeout(() => location.reload(), 10*60*1000);</script>  <!-- TV odświeża się co 10 min, zawsze (nawet przy błędzie niżej) -->
 <script>document.write('<script src="menu.js?t=' + Date.now() + '"><\/script>')</script>  <!-- zawsze świeże menu.js (bez pamięci podręcznej GitHuba) -->
 <script>
 (function(){
@@ -142,8 +143,6 @@
     if (Math.abs(k-1)>.01){ document.body.classList.add('fit'); p.style.transform=`scale(${k})`; } else { document.body.classList.remove('fit'); p.style.transform=''; } }
   addEventListener('resize', fit); fit();
 
-  // ekran sam odświeża menu co 10 minut (nowe menu.js)
-  setTimeout(() => location.reload(), 10*60*1000);
 })();
 </script>
 </body>
