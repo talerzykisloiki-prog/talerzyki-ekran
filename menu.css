@@ -1,0 +1,87 @@
+:root{
+    --cream:#f5ebe2; --brown:#b67d49; --name:#b56f2e; --ink:#000;
+    --green:#a9ffa7; --dgreen:#6fb18a; --yellow:#fcc761; --blue:#9fe3ff; --pill:#1c7a57;
+    --pad:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:'Quicksand',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.4}
+  #page{width:1366px;max-width:100%;margin:0 auto;overflow:hidden;position:relative}
+
+  /* ---------- PODKŁADKA: ZAWSZE trochę niżej i trochę w prawo od tekstu ---------- */
+  .hl{position:relative;display:inline-block;z-index:0}
+  .hl::after{
+    content:"";position:absolute;z-index:-1;
+    left:.30em; right:-.30em;           /* w prawo */
+    top:.60em;  bottom:-.22em;          /* w dół (podkładka ~2% niższa, 01.12) */
+    background:var(--c,var(--cream)); opacity:var(--o,1);
+  }
+  .hl.green{--c:var(--green)} .hl.dgreen{--c:var(--dgreen);--o:.55}
+  .hl.yellow{--c:var(--yellow)} .hl.blue{--c:var(--blue)}
+
+  /* ---------- nagłówki ---------- */
+  .h-xl{font-size:62px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;line-height:1.2}
+  .h-lg{font-size:50px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+  .h-md{font-size:38px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+  .h-sm{font-size:30px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.3}
+
+  /* ---------- SPECJAŁY DNIA ---------- */
+  .strip{position:absolute;left:18px;top:0;width:85px;height:338px;background:var(--cream);z-index:0}
+  .spec{position:relative;padding:44px var(--pad) 36px}
+  .spec>*{position:relative;z-index:1}
+  .spec>.strip{position:absolute;z-index:0}
+  .titlebar{display:flex;align-items:center;gap:22px}
+  .dot{width:60px;height:60px;border-radius:50%;background:var(--brown);margin-top:-4px}
+  .cols{display:grid;grid-template-columns:600px 1fr;column-gap:20px;margin-top:6px}
+  .sub{font-size:21px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;line-height:1.3;margin:14px 0 22px 14px;max-width:360px}
+  .datepill{display:inline-block;background:var(--brown);border-radius:13px;padding:10px 34px;font-size:33px;font-weight:700;line-height:.95;margin:0 0 40px 0;min-width:314px}
+  .grp{margin-bottom:26px}
+  .grp>.hd{margin-bottom:6px}
+  .sp{list-style:none}
+  .sp li{position:relative;padding-left:46px;font-size:29px;font-weight:700;text-transform:uppercase;line-height:1.15;margin:0 0 10px}
+  .sp li::before{content:"";position:absolute;left:22px;top:.5em;width:7px;height:7px;border-radius:50%;background:#000}
+  .mainpill{display:block;background:var(--pill);color:var(--cream);border-radius:28px;padding:12px 30px 12px 30px;font-size:30px;font-weight:600;margin:10px 0 40px;width:max-content;max-width:100%}
+  .mainpill::before{content:"\2022";margin-right:18px}
+  .foot{background:var(--cream);font-size:15.5px;font-weight:500;line-height:1.4;padding:10px 22px;margin-top:10px;display:inline-block}
+
+  /* ---------- pasek ---------- */
+  .band{background:var(--brown);text-align:center;padding:16px 0 18px;margin:0 -120px;padding-left:120px;padding-right:120px}
+  .band .b1{font-size:48px;font-weight:700;color:var(--cream);line-height:1.2}
+  .band .b2{font-size:30px;font-weight:700;line-height:1.3}
+
+  /* ---------- POZOSTAŁE DANIA ---------- */
+  .lunchhead{text-align:center;padding:60px var(--pad) 0}
+  .intro{padding:34px var(--pad) 0;font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .lunch{columns:2;column-gap:60px;padding:22px var(--pad) 0}
+
+  /* pozycja menu */
+  .dish{break-inside:avoid;margin-bottom:20px}
+  .dish .nm{font-size:26px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--name);line-height:1.3}
+  .dish .nm .pr{color:#000;margin-left:.3em}
+  .dish .ds{font-size:22.5px;font-weight:500;line-height:1.4;margin-top:2px;max-width:520px}
+  .dish ul.bu{margin:6px 0 0 6px;list-style:none}
+  .dish ul.bu li{position:relative;padding-left:28px;font-size:22.5px;font-weight:500;line-height:1.5}
+  .dish ul.bu li::before{content:"";position:absolute;left:8px;top:.62em;width:6px;height:6px;border-radius:50%;background:#000}
+
+  /* ---------- dodatki / surówki ---------- */
+  .extras{padding:54px var(--pad) 0;text-align:center}
+  .extras .eb{font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;max-width:660px;margin:0 auto 34px}
+  .extras .two{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;text-align:left}
+  .extras .two .h-md{letter-spacing:.34em}
+  .extras ul{list-style:none;margin-top:14px}
+  .extras li{position:relative;padding-left:34px;font-size:22px;font-weight:500;line-height:1.45}
+  .extras li::before{content:"";position:absolute;left:12px;top:.62em;width:6px;height:6px;border-radius:50%;background:#000}
+
+  /* ---------- sekcje (2 kolumny) ---------- */
+  .sections{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;padding:60px var(--pad) 60px;align-items:start}
+  .sec{margin-bottom:38px}
+  .sec .hh{margin-bottom:22px}
+  .sec .mark{font-size:40px;font-weight:700;margin-left:8px;vertical-align:top}
+  .sec .sfoot{font-size:19px;font-weight:700;margin-top:-4px}
+  .jars .sub2{font-size:26px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--name);margin-bottom:12px}
+  .jars .tx{font-size:22.5px;font-weight:500;line-height:1.45}
+
+  /* ---------- tryb podglądu ?edit=1: pokaż wyłączone jako wykreślone ---------- */
+  .off{opacity:.55}
+  .off .nm,.off .ds,.off li{text-decoration:line-through}
+  .editbar{position:sticky;top:0;z-index:9;background:#222;color:#fff;font:600 14px Quicksand,sans-serif;padding:8px 16px}

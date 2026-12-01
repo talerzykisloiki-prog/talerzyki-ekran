@@ -1,0 +1,163 @@
+// ============================================================
+//  KATALOG DAŃ + MENU NA DZIŚ  (jedyny plik, który zmieniamy)
+//
+//  on: true   -> dziś jest, pokazujemy na stronie
+//  catalogOnly: true -> dopisane z kasy, czekamy na potwierdzenie właścicielki (ma być na www / jaki opis); skill menu o to pyta, kasy nie rrusza
+//  on: false  -> dania nie ma dziś; zostaje w katalogu (pamięć), ale NA STRONIE GO NIE MA
+//  Nowe danie dopisujemy do odpowiedniej listy z on:true. Wróciło danie -> on:true.
+//  Podgląd z wykreślonymi (jak w Canvie):  index.html?edit=1
+//
+//  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
+// ============================================================
+window.MENU = {
+  date: { day: "Wtorek", date: "01.12.26" },
+
+  // ---------- SPECJAŁY DNIA ----------
+  specials: {
+    soupsMeat: [
+      { name: "kalafiorowa na kurczaku", price: "16,00", on: true }
+    ],
+    soupsVeg: [
+      { name: "krem z soczewicy i dyni", price: "16,00", on: true }
+    ],
+    soupSeason: [
+      { name: "rosół drobiowo-wołowy z lanymi kluseczkami", price: "16,00", on: true }
+    ],
+    mainNote: "dodatki w cenie dania - wybierasz dowolnie",
+    mainMeat: [
+      { name: "kotlety mielone z fileta z kurczaka", price: "38,00*", on: true },
+      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym, pieczonym boczkiem i sosem pieczarkowym", price: "38,00*", on: true }
+    ],
+    mainVeg: [
+      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym i sosem pieczarkowym", price: "36,00*", on: true },
+      { name: "kotlety z soczewicy i groszku", price: "34,00", on: true },
+      { name: "warzywa grillowane", price: "36,00", on: false, catalogOnly: true }
+    ],
+    fish: [
+      { name: "sum w panierce smażony na masełko", price: "40,00**", on: false },
+      { name: "dorsz w sosie śmietanowo-cytrynowym", price: "40,00**", on: false }
+    ],
+    footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
+  },
+
+  halfPortion: "Możliwość zamawiania połowy porcji dania - 30% zniżki od ceny podstawowej",
+
+  // ---------- POZOSTAŁE DANIA OBIADOWE (stałe) ----------
+  lunch: {
+    intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
+    items: [
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
+      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
+      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
+      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
+      { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
+      // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
+      { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
+      { name: "gulasz węgierski",            price: "34,-", desc: "", on: false, catalogOnly: true },
+      { name: "BIG MIX",                     price: "50,-", desc: "", on: true,
+        ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // ekran: opis tylko na EKRANIE (na www bez opisu)
+    ]
+  },
+
+  // ---------- DODATKI I SURÓWKI ----------
+  extras: {
+    banner: "dodatki do dań obiadowych już w cenie, wybierz takie jakie lubisz!",
+    sides: [
+      { name: "ziemniaki tłuczone", on: true },                 // od 01.12.2026 zamiast młodych
+      { name: "młode ziemniaczki z koperkiem", on: false },
+      { name: "ryż biały", on: true },
+      { name: "kasza bulgur", on: true },
+      { name: "kasza gryczana niepalona", on: true },
+      { name: "kasza kus kus", on: true },
+      { name: "kasza perłowa", on: true }
+    ],
+    salads: [
+      { name: "buraczki z cebulką", on: false },              // 01.12: dziś brak
+      { name: "mizeria", on: true },
+      { name: "marchewka z jabłkiem i selerem", on: true },
+      { name: "kapusta kiszona", on: true },
+      { name: "ogórki kiszone", on: true },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true },
+      { name: "biała kapusta z marchewką", on: true }
+    ]
+  },
+
+  // ---------- SEKCJE (kolumna L = lewa, R = prawa) ----------
+  sections: [
+    { id: "salads", col: "L", title: "sałatki", items: [
+      { name: "kurczak klasyk", price: "32,-", on: true,
+        desc: "Delikatny grillowany kurczak na miksie świeżych sałat z chrupiącymi warzywami, podawany z sosem winegret i jogurtowo-ziołowym. Do tego chrupiący paluch." },
+      { name: "Fit Gyros", price: "34,-", on: true,
+        desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
+      { name: "Hallo halloumi", price: "34,-", on: true,
+        desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny. Do tego chrupiący paluch." }
+    ]},
+    { id: "sweet", col: "L", title: "na słodko", items: [
+      { name: "naleśniki", price: "22,-", on: true,
+        desc: "2 szt. naleśników zielonych z owocami i polewą do wyboru:",
+        bullets: ["twarogiem", "czekoladą", "prażonym jabłkiem", "dżemem truskawkowym"] },
+      { name: "naleśniki orzechowe", price: "24,-", on: true,
+        desc: "2 szt. naleśników zielonych z masłem orzechowym, prażonym jabłkiem oraz polewą czekoladową" }
+    ]},
+    { id: "cakes", col: "L", title: "ciasta", items: [
+      { name: "mus chałwowy", price: "16,-", on: false },
+      { name: "sernik keto", price: "18,-", on: true,
+        desc: "FIT i KETO: bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
+      { name: "CIASTko", price: "5,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
+      // --- z kasy (Na słodko), opisy do potwierdzenia ---
+      { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
+      { name: "tiramisu", price: "10,-", on: false, catalogOnly: true, desc: "" },
+      { name: "deser chia", price: "15,-", on: false, catalogOnly: true, desc: "" },
+      { name: "TruskRozkosz", price: "15,-", on: false, catalogOnly: true, desc: "" },
+      { name: "cynamonka", price: "10,-", on: false, catalogOnly: true, desc: "" }
+    ]},
+
+    { id: "pasta", col: "R", title: "makarony", mark: "**",
+      foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
+      { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
+      { name: "beżowy", price: "30,-/ *34,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
+      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+    ]},
+    { id: "pierogi", col: "R", title: "pierogowo", items: [
+      { name: "ruskie", price: "32,-", on: true,
+        desc: "7 szt. pierogów naszego wyrobu z farszem ziemniaczano-serowym pół/pół, z okrasą z cebulki i łyżką kwaśnej śmietany." },
+      { name: "Z mięsem", price: "34,-", on: false,
+        desc: "7 szt. pierogów naszego wyrobu z farszem mięsnym (zapytaj obsługę), z okrasą z cebulki i łyżką kwaśnej śmietany." },
+      { name: "SPECJALNE", price: "34,-/36,-", on: false, desc: "Zapytaj obsługę o specjalną ofertę dnia." },
+      // --- z kasy (★ pierogi specjalne), opis do potwierdzenia ---
+      { name: "★ z wołowiną", price: "37,-", on: false, catalogOnly: true, desc: "" },
+      { name: "★ z kaczki",   price: "37,-", on: false, catalogOnly: true, desc: "" }
+    ]},
+    { id: "crepes", col: "R", title: "naleśniki wytrawne", items: [
+      { name: "ZIELONe", price: "32,-", on: true,
+        desc: "2 szt. naleśników zielonych ze szpinakiem smażonym, z grillowanym kurczakiem lub fetą, do tego sałatka ze świeżych warzyw z sosem winegret oraz sos ziołowy" },
+      { name: "kolorowe", price: "32,-", on: true,
+        desc: "2 szt. naleśników zielonych z warzywami, do tego sałatka ze świeżych warzyw z sosem winegret oraz sos ziołowy" }
+    ]}
+  ],
+
+  // ---------- EKRAN: pasek po prawej (przesuwa się z dołu do góry) ----------
+  //  Kolejność = kolejność na pasku. on:false -> karta znika. img z folderu img/.
+  //  big: duży napis zamiast zdjęcia (np. -30%).  sałatki biorą się same z sekcji "sałatki".
+  ekran: {
+    head: "warto wiedzieć",
+    ticker: [
+      { id: "salads", tag: "sałatki", title: "Szukasz sałatki? Mamy!", img: "img/salatka.jpg", on: true },
+      { tag: "dla dzieci", big: "-30%", title: "Dania dla dzieci 30% taniej", text: "Mały gość, pełny talerz, mniejsza cena.", color: "yellow", on: true },
+      { tag: "abonament obiadowy", big: "10 = 300 zł", title: "10 obiadów za 300 zł", text: "Tylko 30 zł za obiad. Zapytaj przy kasie.", img: "img/bitka.jpg", on: true },
+      { tag: "mniejszy głód?", big: "½", title: "Połowa porcji 30% taniej", text: "Każde danie obiadowe także w połowie porcji.", color: "green", on: true },
+      { tag: "słoiki", title: "Obiad w słoiku na wynos", text: "Domowe dania bez konserwantów. Podgrzej i gotowe.", img: "img/sloiki.jpg", on: true },
+      { tag: "na słodko", title: "Naleśniki i sernik keto", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
+    ]
+  },
+
+  // ---------- SŁOIKI (tekst) ----------
+  jars: {
+    title: "słoiki",
+    sub: "nasze dania zapasteryzowane",
+    html: "Domowy smak zamknięty w słoiku.<br>Naturalne składniki, bez konserwantów, zapasteryzowane tuż po przygotowaniu, aby zachować świeżość i aromat.<br>To właśnie takie dania serwujemy na co dzień w naszym <b>Bistro Talerzyki i Słoiki.</b><br>Podgrzej i podaj z ulubionymi dodatkami.<br>Szybki i wartościowy posiłek, kiedy tylko masz ochotę."
+  }
+};

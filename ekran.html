@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekran - Talerzyki i Słoiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="menu.css">
+<style>
+  /* EKRAN v3: telewizor w restauracji, 1366 x 768. Lewo = dania obiadowe z menu.js, prawo = pasek z ofertami. */
+  :root{--frame:#1c5b3d;--deep:#154a31;--panelW:430px}
+  html,body{background:#fff;overflow:hidden}
+  #page{width:1366px;height:768px;max-width:none;position:relative;overflow:hidden;background:#fff}
+  /* na prawdziwym ekranie (inna rozdzielczość) skalujemy całość proporcjonalnie */
+  body.fit #page{transform-origin:0 0}
+
+  /* ---------- lewa część: menu ---------- */
+  /* ciepłe tło + plamy w kolorach marki, żeby lewa strona nie była pusta */
+  .menu{position:absolute;left:0;top:0;bottom:0;width:calc(1366px - var(--panelW) + 30px);padding:26px 96px 0 44px;
+        background:#f9eee2;overflow:hidden}   /* krem ~130% (200% było za mocne) */
+  .blob{position:absolute;z-index:0;pointer-events:none}
+  .menu>*:not(.blob){position:relative;z-index:1}
+  .menu .ttl{text-align:center;font-size:38px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.25}
+  .menu .lead{text-align:center;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 18px}
+  /* kafelki dań: równe wiersze = równe odstępy w obu kolumnach; podkładka niżej i w prawo (jak pod nagłówkami) */
+  .dishes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:26px;row-gap:16px}
+  .dishes .dish{margin:0;background:#fff;border-radius:16px;padding:11px 16px 12px;box-shadow:7px 7px 0 var(--sh,#edd7c2)}
+  .menu .ttl .hl{--c:#f7e0bb}
+  .dishes .dish:nth-child(4n+2),.dishes .dish:nth-child(4n+3){--sh:#b9dcc4}
+  .dishes .nm{font-size:19px;letter-spacing:.07em;line-height:1.25}
+  .dishes .ds{font-size:15.5px;line-height:1.3;max-width:none;margin-top:4px}
+  .ex{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:20px}
+  .ex .eb{grid-column:1/-1;text-align:center;font-size:14.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .ex .box{border-radius:18px;padding:12px 18px 12px;background:var(--bg)}
+  .ex .box.a{--bg:#d0f0ca} .ex .box.b{--bg:#fbe1ab}
+  .ex .h-md{font-size:22px;letter-spacing:.28em;margin-bottom:6px}
+  /* pozycje jako równe "pigułki" (białe na kolorze) - porządnie, bez mieszania kolumn */
+  .ex ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .ex li{background:#fff;border-radius:20px;padding:5px 14px;font-size:15.5px;font-weight:600;line-height:1.3;white-space:nowrap}
+
+  /* ---------- przejście: organiczna fala zamiast prostej krawędzi ---------- */
+  .panel{position:absolute;top:0;right:0;bottom:0;width:var(--panelW);background:var(--frame);color:var(--cream)}
+  .wave{position:absolute;top:0;bottom:0;left:-62px;width:64px;height:100%}
+  .wave path{fill:var(--frame)}
+  .wave .ghost{fill:var(--dgreen);opacity:.35;animation:breathe 9s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+  .dots i{position:absolute;width:14px;height:14px;border-radius:50%;background:#111;opacity:.85}
+
+  .phead{position:absolute;left:0;right:0;top:0;z-index:3;height:74px;display:flex;align-items:center;justify-content:center;gap:14px;
+         background:linear-gradient(var(--frame) 62%,rgba(28,91,61,0))}
+  .phead span{font-size:21px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+  .phead b{width:16px;height:16px;border-radius:50%;background:var(--brown);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+  /* okno paska: miękkie wygaszanie u góry i u dołu */
+  .win{position:absolute;left:26px;right:26px;top:0;bottom:0;overflow:hidden;
+       -webkit-mask-image:linear-gradient(transparent 0,transparent 58px,#000 120px,#000 calc(100% - 70px),transparent 100%);
+               mask-image:linear-gradient(transparent 0,transparent 58px,#000 120px,#000 calc(100% - 70px),transparent 100%)}
+  .track{display:flex;flex-direction:column;gap:22px;will-change:transform;animation:down var(--dur,60s) linear infinite}
+  /* z dołu do góry (decyzja właścicielki 01.12): od 0 do połowy listy (druga kopia = pętla bez szwu) */
+  @keyframes down{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 11px))}}
+
+  .card{position:relative;border-radius:22px;overflow:hidden;background:var(--cream);color:#000;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+  .card .ph{height:168px;overflow:hidden;position:relative}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 14s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-2%)}}
+  .card .tag{position:absolute;left:16px;top:14px;z-index:2;background:var(--brown);color:var(--cream);border-radius:20px;padding:5px 14px;
+             font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .card .bd{padding:14px 20px 18px}
+  .card .big{font-size:64px;font-weight:700;line-height:1;letter-spacing:.02em;padding:56px 20px 0}
+  .card.has-ph .big{position:absolute;right:14px;bottom:10px;padding:0;font-size:34px;color:#fff;background:rgba(28,91,61,.88);border-radius:14px;padding:6px 14px}
+  .card .t{font-size:23px;font-weight:700;line-height:1.2}
+  .card .x{font-size:16.5px;font-weight:500;line-height:1.35;margin-top:6px}
+  .card ul{list-style:none;margin-top:8px}
+  .card li{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:600;line-height:1.5;border-bottom:1px dashed rgba(0,0,0,.18)}
+  .card li:last-child{border:0}
+  .card li b{color:var(--name)}
+  .card .feat span{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--frame);margin-top:8px}
+  .card .fn{font-size:24px;font-weight:700;color:var(--name);text-transform:uppercase;letter-spacing:.05em;line-height:1.2}
+  .card .fn b{color:#000;margin-left:4px}
+  .card .more{font-weight:700;color:var(--frame)}
+  .card.yellow{background:var(--yellow)} .card.green{background:var(--green)}
+
+  @media (prefers-reduced-motion:reduce){.track,.card .ph img,.wave .ghost,.phead b{animation:none}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<script src="menu.js"></script>
+<script>
+(function(){
+  const M = window.MENU, esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const on = a => (a||[]).filter(x => x.on !== false && !x.catalogOnly);      // wykreślonych po prostu nie ma
+  const hl = t => `<span class="hl">${esc(t)}</span>`;
+
+  // ----- lewa część -----
+  const dish = it => `<div class="dish"><div class="nm">${esc(it.name)}&nbsp;<span class="pr" style="white-space:nowrap">${esc(it.price)}</span></div>${(it.ekran||it.desc)?`<div class="ds">${esc(it.ekran||it.desc)}</div>`:''}</div>`;
+  const li = (a,isNew) => on(a).map(x=>`<li>${esc(x.name)}</li>`).join('');
+  const blobs = `
+    <svg class="blob" style="left:-70px;top:-60px;width:300px" viewBox="0 0 200 200"><path fill="#98f495" opacity=".48" d="M47 -10C88 -14 140 8 150 50C160 92 120 105 90 130C60 155 20 150 0 120C-20 90 6 -6 47 -10Z"/></svg>
+    <svg class="blob" style="right:60px;top:-40px;width:200px" viewBox="0 0 200 200"><path fill="#fcc761" opacity=".46" d="M60 10C100 -5 170 20 175 70C180 120 130 130 95 120C60 110 20 25 60 10Z"/></svg>
+    <svg class="blob" style="left:-46px;bottom:-46px;width:110px" viewBox="0 0 200 200"><path fill="#1c5b3d" d="M100 10C160 10 200 60 190 120C180 180 120 200 70 190C20 180 0 130 10 80C20 30 50 10 100 10Z"/></svg>
+    <svg class="blob" style="right:70px;bottom:-30px;width:170px" viewBox="0 0 200 200"><path fill="#8bdbfa" opacity=".38" d="M70 20C120 10 190 50 180 110C170 170 90 190 50 160C10 130 20 30 70 20Z"/></svg>`;
+  let left = `${blobs}<div class="ttl">${hl('pozostałe dania obiadowe')}</div>
+    <div class="lead">${esc(M.lunch.intro)}</div>
+    <div class="dishes">${on(M.lunch.items).map(dish).join('')}</div>
+    <div class="ex"><div class="eb">${esc(M.extras.banner)}</div>
+      <div class="box a"><div class="h-md">dodatki:</div><ul>${li(M.extras.sides)}</ul></div>
+      <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div></div>`;
+
+  // ----- pasek -----
+  const salads = (M.sections.find(s=>s.id==='salads')||{items:[]}).items;
+  function card(c){
+    const ph = c.img ? `<div class="ph"><img src="${c.img}" alt=""></div>` : '';
+    const big = c.big ? `<div class="big">${esc(c.big)}</div>` : '';
+    let body = `<div class="t">${esc(c.title)}</div>`;
+    if (c.id === 'salads'){
+      const list = on(salads), day = Math.floor(Date.now()/864e5), f = list[day % list.length];
+      if (f){ body += `<div class="feat"><span>Polecamy dziś</span><div class="fn">${esc(f.name)} <b>${esc(f.price)}</b></div><div class="x">${esc((f.desc||'').split('. ')[0].replace(/\.$/,''))}.</div></div>`;
+              if (list.length>1) body += `<div class="x more">+ ${list.length-1} inne sałatki w menu</div>`; }
+    }
+    else if (c.text) body += `<div class="x">${esc(c.text)}</div>`;
+    return `<div class="card ${c.color||''} ${c.img?'has-ph':''}"><div class="tag">${esc(c.tag)}</div>${ph}${c.img?big:''}${c.img?'':big}<div class="bd">${body}</div></div>`;
+  }
+  const cards = on(M.ekran.ticker).map(card).join('');
+  const dots = [[6,610],[26,640],[2,676],[20,706]].map(([x,y])=>`<i style="left:${-x-14}px;top:${y}px;z-index:4"></i>`).join('');
+  const wave = `<svg class="wave" viewBox="0 0 64 768" preserveAspectRatio="none">
+      <path class="ghost" d="M64 0 C10 90 54 190 18 300 C-8 380 40 470 16 560 C0 640 34 710 26 768 L64 768Z"/>
+      <path d="M64 0 C30 80 62 180 34 290 C14 370 58 470 36 560 C20 640 50 710 44 768 L64 768Z"/></svg>`;
+  const right = `<aside class="panel">${wave}<div class="dots">${dots}</div>
+      <div class="phead"><b></b><span>${esc(M.ekran.head)}</span><b></b></div>
+      <div class="win"><div class="track">${cards}${cards}</div></div></aside>`;
+
+  document.getElementById('page').innerHTML = `<div class="menu">${left}</div>${right}`;
+
+  // tempo: ok. 38 px na sekundę, niezależnie od liczby kart
+  requestAnimationFrame(() => { const t = document.querySelector('.track'); t.style.setProperty('--dur', (t.scrollHeight/2/38).toFixed(1)+'s'); });
+
+  // pełny ekran telewizora: skaluj 1366x768 do okna
+  function fit(){ const p=document.getElementById('page'), k=Math.min(innerWidth/1366, innerHeight/768);
+    if (Math.abs(k-1)>.01){ document.body.classList.add('fit'); p.style.transform=`scale(${k})`; } else { document.body.classList.remove('fit'); p.style.transform=''; } }
+  addEventListener('resize', fit); fit();
+
+  // ekran sam odświeża menu co 10 minut (nowe menu.js)
+  setTimeout(() => location.reload(), 10*60*1000);
+})();
+</script>
+</body>
+</html>
