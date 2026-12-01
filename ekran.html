@@ -87,7 +87,7 @@
 </head>
 <body>
 <div id="page"></div>
-<script>document.write('<script src="menu.js?t=' + Date.now() + '"></script>')</script>  <!-- zawsze świeże menu.js (bez pamięci podręcznej GitHuba) -->
+<script>document.write('<script src="menu.js?t=' + Date.now() + '"><\/script>')</script>  <!-- zawsze świeże menu.js (bez pamięci podręcznej GitHuba) -->
 <script>
 (function(){
   const M = window.MENU, esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
