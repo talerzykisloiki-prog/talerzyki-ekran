@@ -76,8 +76,8 @@ window.MENU = {
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
       { name: "kasza gryczana niepalona", on: true },
-      { name: "kasza kus kus", on: true },
-      { name: "kasza perłowa", on: true }
+      { name: "kasza kus kus", on: false },
+      { name: "kasza perłowa", on: false }
     ],
     salads: [
       { name: "buraczki z cebulką", on: false },              // 01.12: dziś brak
