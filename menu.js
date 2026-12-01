@@ -12,7 +12,7 @@
 window.MENU = {
   date: { day: "Wtorek", date: "01.12.26" },
 
-  // ---------- SPECJAŁY DNIA ----------
+  // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
     soupsMeat: [
       { name: "kalafiorowa na kurczaku", price: "16,00", on: true }
@@ -26,12 +26,12 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "kotlety mielone z fileta z kurczaka", price: "38,00*", on: true },
-      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym, pieczonym boczkiem i sosem pieczarkowym", price: "38,00*", on: true }
+      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym, pieczonym boczkiem i sosem pieczarkowym", price: "38,00*", on: true, noSides: true }
     ],
     mainVeg: [
-      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym i sosem pieczarkowym", price: "36,00*", on: true },
-      { name: "kotlety z soczewicy i groszku", price: "34,00", on: true },
-      { name: "warzywa grillowane", price: "36,00", on: false, catalogOnly: true }
+      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym i sosem pieczarkowym", price: "36,00*", on: true, noSides: true },
+      { name: "kotlety z soczewicy i groszku", price: "34,00", on: true }
+      // warzywa grillowane -> od 30.11 stała sałatka "Gemüse na talerzu" (sekcja sałatki)
     ],
     fish: [
       { name: "sum w panierce smażony na masełko", price: "40,00**", on: false },
@@ -44,6 +44,7 @@ window.MENU = {
 
   // ---------- POZOSTAŁE DANIA OBIADOWE (stałe) ----------
   lunch: {
+    dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
@@ -89,20 +90,21 @@ window.MENU = {
   sections: [
     { id: "salads", col: "L", title: "sałatki", items: [
       { name: "kurczak klasyk", price: "32,-", on: true,
-        desc: "Delikatny grillowany kurczak na miksie świeżych sałat z chrupiącymi warzywami, podawany z sosem winegret i jogurtowo-ziołowym. Do tego chrupiący paluch." },
+        desc: "Delikatny grillowany kurczak na miksie świeżych sałat z chrupiącymi warzywami, podawany z sosem ziołowym i jogurtowo-ziołowym." },
       { name: "Fit Gyros", price: "34,-", on: true,
         desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
       { name: "Hallo halloumi", price: "34,-", on: true,
-        desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny. Do tego chrupiący paluch." }
+        desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny." },
+      { name: "Gemüse na talerzu", price: "36,-", on: true,
+        desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,-" }
     ]},
     { id: "sweet", col: "L", title: "na słodko", items: [
       { name: "naleśniki", price: "22,-", on: true,
         desc: "2 szt. naleśników zielonych z owocami i polewą do wyboru:",
-        bullets: ["twarogiem", "czekoladą", "prażonym jabłkiem", "dżemem truskawkowym"] },
-      { name: "naleśniki orzechowe", price: "24,-", on: true,
-        desc: "2 szt. naleśników zielonych z masłem orzechowym, prażonym jabłkiem oraz polewą czekoladową" }
+        bullets: ["twarogiem", "czekoladą", "prażonym jabłkiem"] }
+      // 01.12.2026: naleśników orzechowych i truskawkowych NIE MA i nie będzie (usunięte na stałe)
     ]},
-    { id: "cakes", col: "L", title: "ciasta", items: [
+    { id: "cakes", col: "L", title: "ciasta", ask: true, items: [   // ask: desery ZAWSZE pytamy rano
       { name: "mus chałwowy", price: "16,-", on: false },
       { name: "sernik keto", price: "18,-", on: true,
         desc: "FIT i KETO: bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
@@ -119,9 +121,9 @@ window.MENU = {
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
       { name: "beżowy", price: "30,-/ *34,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "Spaghetti bolognese", price: "30,-", on: true, ask: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
-    { id: "pierogi", col: "R", title: "pierogowo", items: [
+    { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
         desc: "7 szt. pierogów naszego wyrobu z farszem ziemniaczano-serowym pół/pół, z okrasą z cebulki i łyżką kwaśnej śmietany." },
       { name: "Z mięsem", price: "34,-", on: false,
@@ -133,9 +135,8 @@ window.MENU = {
     ]},
     { id: "crepes", col: "R", title: "naleśniki wytrawne", items: [
       { name: "ZIELONe", price: "32,-", on: true,
-        desc: "2 szt. naleśników zielonych ze szpinakiem smażonym, z grillowanym kurczakiem lub fetą, do tego sałatka ze świeżych warzyw z sosem winegret oraz sos ziołowy" },
-      { name: "kolorowe", price: "32,-", on: true,
-        desc: "2 szt. naleśników zielonych z warzywami, do tego sałatka ze świeżych warzyw z sosem winegret oraz sos ziołowy" }
+        desc: "2 szt. naleśników zielonych ze szpinakiem smażonym, z grillowanym kurczakiem lub fetą, do tego sałatka ze świeżych warzyw z sosem winegret oraz jogurtowo-ziołowym" }
+      // 01.12.2026: naleśniki "kolorowe" (z warzywami) usunięte na stałe - nie istnieją
     ]}
   ],
 
