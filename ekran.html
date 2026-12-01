@@ -19,22 +19,21 @@
   /* ---------- lewa część: menu ---------- */
   /* ciepłe tło + plamy w kolorach marki, żeby lewa strona nie była pusta */
   .menu{position:absolute;left:0;top:0;bottom:0;width:calc(1366px - var(--panelW) + 30px);padding:26px 96px 0 44px;
-        background:#f9eee2;overflow:hidden}   /* krem ~130% (200% było za mocne) */
+        background:#f6e8d8;overflow:hidden}   /* ciepłe tło całego ekranu (nie białe, nie jaskrawe) */
   .blob{position:absolute;z-index:0;pointer-events:none}
   .menu>*:not(.blob){position:relative;z-index:1}
   .menu .ttl{text-align:center;font-size:38px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.25}
   .menu .lead{text-align:center;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 18px}
   /* kafelki dań: równe wiersze = równe odstępy w obu kolumnach; podkładka niżej i w prawo (jak pod nagłówkami) */
   .dishes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:26px;row-gap:16px}
-  .dishes .dish{margin:0;background:#fff;border-radius:16px;padding:11px 16px 12px;box-shadow:7px 7px 0 var(--sh,#edd7c2)}
-  .menu .ttl .hl{--c:#f7e0bb}
-  .dishes .dish:nth-child(4n+2),.dishes .dish:nth-child(4n+3){--sh:#b9dcc4}
+  .dishes .dish{margin:0;background:#fffaf4;border-radius:16px;padding:11px 16px 12px;box-shadow:7px 7px 0 var(--sh,#ead9c8)}
+  .dishes .dish:nth-child(4n+2),.dishes .dish:nth-child(4n+3){--sh:#cde3d3}
   .dishes .nm{font-size:19px;letter-spacing:.07em;line-height:1.25}
   .dishes .ds{font-size:15.5px;line-height:1.3;max-width:none;margin-top:4px}
   .ex{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:20px}
   .ex .eb{grid-column:1/-1;text-align:center;font-size:14.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
   .ex .box{border-radius:18px;padding:12px 18px 12px;background:var(--bg)}
-  .ex .box.a{--bg:#d0f0ca} .ex .box.b{--bg:#fbe1ab}
+  .ex .box.a{--bg:#c3eabc} .ex .box.b{--bg:#fbda94}
   .ex .h-md{font-size:22px;letter-spacing:.28em;margin-bottom:6px}
   /* pozycje jako równe "pigułki" (białe na kolorze) - porządnie, bez mieszania kolumn */
   .ex ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
@@ -103,7 +102,7 @@
     <svg class="blob" style="right:60px;top:-40px;width:200px" viewBox="0 0 200 200"><path fill="#fcc761" opacity=".46" d="M60 10C100 -5 170 20 175 70C180 120 130 130 95 120C60 110 20 25 60 10Z"/></svg>
     <svg class="blob" style="left:-46px;bottom:-46px;width:110px" viewBox="0 0 200 200"><path fill="#1c5b3d" d="M100 10C160 10 200 60 190 120C180 180 120 200 70 190C20 180 0 130 10 80C20 30 50 10 100 10Z"/></svg>
     <svg class="blob" style="right:70px;bottom:-30px;width:170px" viewBox="0 0 200 200"><path fill="#8bdbfa" opacity=".38" d="M70 20C120 10 190 50 180 110C170 170 90 190 50 160C10 130 20 30 70 20Z"/></svg>`;
-  let left = `${blobs}<div class="ttl">${hl('pozostałe dania obiadowe')}</div>
+  let left = `${blobs}<div class="ttl">pozostałe dania obiadowe</div>
     <div class="lead">${esc(M.lunch.intro)}</div>
     <div class="dishes">${on(M.lunch.items).map(dish).join('')}</div>
     <div class="ex"><div class="eb">${esc(M.extras.banner)}</div>
