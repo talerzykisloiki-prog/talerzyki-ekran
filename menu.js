@@ -57,7 +57,7 @@ window.MENU = {
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
-      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
