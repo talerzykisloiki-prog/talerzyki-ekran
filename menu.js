@@ -12,6 +12,10 @@
 window.MENU = {
   date: { day: "Wtorek", date: "01.12.26" },
 
+  // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
+  //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
+  brakSkladnika: { date: "01.12.26", items: ["kurczak grillowany"] },
+
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
     soupsMeat: [
@@ -155,6 +159,28 @@ window.MENU = {
     ]
   },
 
+  // ---------- SKŁADNIKI: co znika, gdy czegoś zabraknie (tryb 2) ----------
+  //  off    = dania z menu.js, które znikają całe (www, EKRAN, kasa na czarno, Brak, Pyszne)
+  //  note   = dania, które zostają w innej wersji (dopisek w opisie na www/EKRAN)
+  //  kasa   = dodatkowe pozycje w kasie na czarno (warianty, Dodatki do BIG MIXA)
+  //  pyszne = pozycje na Pyszne do wyłączenia "Wróć jutro"
+  //  obiad  = id dań w aplikacji Obiad do biura do Brak
+  //  szukaj = słowa: specjały z tym w nazwie -> pytamy
+  //  Panierowany i schabowy to OSOBNE mięso - nie należą do "kurczak grillowany".
+  skladniki: {
+    "kurczak grillowany": {
+      off:  ["filet drobiowy grill", "kurczak klasyk", "Fit Gyros"],
+      note: { "ZIELONY": "Dziś tylko z fetą.", "beżowy": "Dziś bez kurczaka.", "ZIELONe": "Dziś tylko z fetą.", "Gemüse na talerzu": "Dziś bez wersji z kurczakiem." },
+      kasa: ["Filet drobiowy grill", "Sałatka kurczak", "Fit gyros", "Makaron w sosie grzybowym z Kurczakiem", "Gemüse na talerzu z kurczakiem",
+             "Filet grill z sosem grzybowym", "Filet grill ze szpinakiem"],
+      pyszne: ["Filet drobiowy grillowany z sosem grzybowym", "Filet drobiowy grillowany ze szpinakiem", "Sałatka z kurczakiem", "Fit gyros z kurczakiem",
+               "Makaron ze szpinakiem i kurczakiem", "Makaron w sosie grzybowym i grillowanym kurczakiem", "Naleśniki ze szpinakiem i kurczakiem",
+               "Gemüse na talerzu z kurczakiem"],
+      obiad: ["filet-grill", "kurczak-klasyk", "fit-gyros"],
+      szukaj: "grill"
+    }
+  },
+
   // ---------- SŁOIKI (tekst) ----------
   jars: {
     title: "słoiki",
@@ -162,3 +188,18 @@ window.MENU = {
     html: "Domowy smak zamknięty w słoiku.<br>Naturalne składniki, bez konserwantów, zapasteryzowane tuż po przygotowaniu, aby zachować świeżość i aromat.<br>To właśnie takie dania serwujemy na co dzień w naszym <b>Bistro Talerzyki i Słoiki.</b><br>Podgrzej i podaj z ulubionymi dodatkami.<br>Szybki i wartościowy posiłek, kiedy tylko masz ochotę."
   }
 };
+
+// Tryb 2: zastosuj brak składnika na dziś (nie ruszaj - dane wyżej).
+(function (M) {
+  const b = M.brakSkladnika;
+  if (!b || !b.items || !b.items.length || b.date !== M.date.date) return;
+  const all = [...M.lunch.items, ...M.sections.flatMap(s => s.items), ...Object.values(M.specials).filter(Array.isArray).flat()];
+  for (const k of b.items) {
+    const s = (M.skladniki || {})[k]; if (!s) continue;
+    for (const d of all) {
+      if ((s.off || []).includes(d.name) && d.on !== false) { d.on = false; d.outBy = k; }
+      const n = (s.note || {})[d.name];
+      if (n && d.on !== false) { d.desc = (d.desc ? d.desc + ' ' : '') + n; if (d.ekran) d.ekran += ' ' + n; }
+    }
+  }
+})(window.MENU);
