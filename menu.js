@@ -33,7 +33,8 @@ window.MENU = {
       { name: "kotlety mielone z kurczakiem", price: "38,00*", on: true }
     ],
     mainVeg: [
-      { name: "Gemüse na talerzu - grillowane warzywa: cukinia, papryka, pieczarki, marchewka", price: "36,00*", on: true }
+      { name: "Gemüse na talerzu - grillowane warzywa: cukinia, papryka, pieczarki, marchewka", price: "36,00*", on: true },
+      { name: "kotlety ziemniaczane z sosem grzybowym", price: "34,00", on: true }
     ],
     fish: [
       { name: "sum w panierce smażony na masełko", price: "40,00**", on: false },
@@ -65,6 +66,7 @@ window.MENU = {
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
       { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
+      { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: true },
       { name: "BIG MIX",                     price: "50,-", desc: "", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // ekran: opis tylko na EKRANIE (na www bez opisu)
     ]
