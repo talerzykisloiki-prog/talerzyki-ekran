@@ -64,7 +64,7 @@ window.MENU = {
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "", on: true },
+      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
       { name: "BIG MIX",                     price: "50,-", desc: "", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // ekran: opis tylko na EKRANIE (na www bez opisu)
     ]
@@ -73,6 +73,7 @@ window.MENU = {
   // ---------- DODATKI I SURÓWKI ----------
   extras: {
     banner: "dodatki do dań obiadowych już w cenie, wybierz takie jakie lubisz!",
+    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true },   // płatny dodatek, tylko EKRAN (02.12.2026)
     sides: [
       { name: "ziemniaki tłuczone", on: true },                 // od 01.12.2026 zamiast młodych
       { name: "młode ziemniaczki z koperkiem", on: false },

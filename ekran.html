@@ -39,6 +39,8 @@
   .ex ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
   .ex li{background:#fff;border-radius:20px;padding:5px 14px;font-size:15.5px;font-weight:600;line-height:1.3;white-space:nowrap}
 
+  .ex .plus{grid-column:1/-1;justify-self:center;margin-top:10px;background:#fff;border-radius:20px;padding:6px 22px;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .ex .plus b{margin-left:8px;color:var(--name)}
   /* dużo dań (nie mieści się w 768 px): ciaśniejsze kafelki, żeby dodatki i surówki były widoczne */
   .menu.tight .lead{margin:6px 0 12px}
   .menu.tight .dishes{grid-auto-rows:auto;row-gap:11px}
@@ -121,7 +123,7 @@
     <div class="dishes">${on(M.lunch.items).map(dish).join('')}</div>
     <div class="ex"><div class="eb">${esc(M.extras.banner)}</div>
       <div class="box a"><div class="h-md">dodatki:</div><ul>${li(M.extras.sides)}</ul></div>
-      <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div></div>`;
+      <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div>${M.extras.ekranExtra && M.extras.ekranExtra.on !== false ? `<div class="plus">${esc(M.extras.ekranExtra.name)} <b>${esc(M.extras.ekranExtra.price)}</b></div>` : ''}</div>`;
 
   // ----- pasek -----
   const salads = (M.sections.find(s=>s.id==='salads')||{items:[]}).items;
