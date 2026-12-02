@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Wtorek", date: "01.12.26" },
+  date: { day: "Środa", date: "02.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -19,27 +19,30 @@ window.MENU = {
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
     soupsMeat: [
-      { name: "kalafiorowa na kurczaku", price: "16,00", on: true }
+      { name: "jarzynowa ze śmietaną", price: "16,00", on: true }
     ],
     soupsVeg: [
       { name: "krem z soczewicy i dyni", price: "16,00", on: true }
     ],
     soupSeason: [
-      { name: "rosół drobiowo-wołowy z lanymi kluseczkami", price: "16,00", on: true }
+      { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "kotlety mielone z fileta z kurczaka", price: "38,00*", on: true },
-      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym, pieczonym boczkiem i sosem pieczarkowym", price: "38,00*", on: true, noSides: true }
+      { name: "wątróbka drobiowa z cebulką i pieczarkami", price: "34,00", on: true },
+      { name: "kotlety mielone z kurczakiem", price: "38,00*", on: true }
     ],
     mainVeg: [
-      { name: "naleśniki po chłopsku z farszem ziemniaczano-twarogowym i sosem pieczarkowym", price: "36,00*", on: true, noSides: true },
-      { name: "kotlety z soczewicy i groszku", price: "34,00", on: true }
-      // warzywa grillowane -> od 30.11 stała sałatka "Gemüse na talerzu" (sekcja sałatki)
+      { name: "Gemüse na talerzu - grillowane warzywa: cukinia, papryka, pieczarki, marchewka", price: "36,00*", on: true }
     ],
     fish: [
       { name: "sum w panierce smażony na masełko", price: "40,00**", on: false },
       { name: "dorsz w sosie śmietanowo-cytrynowym", price: "40,00**", on: false }
+    ],
+    // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
+    sweetTitle: "naleśniki cynamonki",
+    sweet: [
+      { name: "2 szt. naleśników z masą jabłkowo-cynamonową z sosem jogurtowym z naturalną wanilią i owocami", short: "naleśniki cynamonki", price: "22,00", on: true, noSides: true }
     ],
     footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
   },
@@ -55,14 +58,14 @@ window.MENU = {
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
-      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
+      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
-      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "", on: false, catalogOnly: true },
-      { name: "BIG MIX",                     price: "50,-", desc: "", on: true,
+      { name: "gulasz węgierski",            price: "34,-", desc: "", on: true },
+      { name: "BIG MIX",                     price: "50,-", desc: "", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // ekran: opis tylko na EKRANIE (na www bez opisu)
     ]
   },
@@ -80,7 +83,7 @@ window.MENU = {
       { name: "kasza perłowa", on: false }
     ],
     salads: [
-      { name: "buraczki z cebulką", on: false },              // 01.12: dziś brak
+      { name: "buraczki z cebulką", on: true },
       { name: "mizeria", on: true },
       { name: "marchewka z jabłkiem i selerem", on: true },
       { name: "kapusta kiszona", on: true },
@@ -112,7 +115,7 @@ window.MENU = {
       { name: "mus chałwowy", price: "16,-", on: false },
       { name: "sernik keto", price: "18,-", on: true,
         desc: "FIT i KETO: bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
-      { name: "CIASTko", price: "5,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
+      { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
       { name: "tiramisu", price: "10,-", on: false, catalogOnly: true, desc: "" },
@@ -125,7 +128,7 @@ window.MENU = {
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
       { name: "beżowy", price: "30,-/ *34,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: true, ask: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
