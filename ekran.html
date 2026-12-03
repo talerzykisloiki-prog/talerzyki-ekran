@@ -122,9 +122,12 @@
     <svg class="blob" style="right:60px;top:-40px;width:200px" viewBox="0 0 200 200"><path fill="#fcc761" opacity=".46" d="M60 10C100 -5 170 20 175 70C180 120 130 130 95 120C60 110 20 25 60 10Z"/></svg>
     <svg class="blob" style="left:-46px;bottom:-46px;width:110px" viewBox="0 0 200 200"><path fill="#1c5b3d" d="M100 10C160 10 200 60 190 120C180 180 120 200 70 190C20 180 0 130 10 80C20 30 50 10 100 10Z"/></svg>
     <svg class="blob" style="right:70px;bottom:-30px;width:170px" viewBox="0 0 200 200"><path fill="#8bdbfa" opacity=".38" d="M70 20C120 10 190 50 180 110C170 170 90 190 50 160C10 130 20 30 70 20Z"/></svg>`;
+  // w jednym wierszu dania o podobnej długości (krótkie u góry, długie na dole), żeby w kafelkach nie było pustych miejsc (03.12.2026)
+  const len = it => (it.name + (it.ekran || it.desc || '')).length;
+  const paired = a => [...a].sort((x,y) => len(x) - len(y));
   let left = `${blobs}<div class="ttl">pozostałe dania obiadowe</div>
     <div class="lead">${esc(M.lunch.intro)}</div>
-    <div class="dishes">${on(M.lunch.items).map(dish).join('')}</div>
+    <div class="dishes">${paired(on(M.lunch.items)).map(dish).join('')}</div>
     <div class="ex"><div class="eb">${esc(M.extras.banner)}</div>
       <div class="box a"><div class="h-md">dodatki:</div><ul>${li(M.extras.sides)}</ul></div>
       <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div>${M.extras.ekranExtra && M.extras.ekranExtra.on !== false ? `<div class="plus">${esc(M.extras.ekranExtra.name)} <b>${esc(M.extras.ekranExtra.price)}</b></div>` : ''}</div>`;
