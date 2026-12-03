@@ -22,37 +22,41 @@
         background:#f6e8d8;overflow:hidden}   /* ciepłe tło całego ekranu (nie białe, nie jaskrawe) */
   .blob{position:absolute;z-index:0;pointer-events:none}
   .menu>*:not(.blob){position:relative;z-index:1}
-  .menu .ttl{text-align:center;font-size:38px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.25}
-  .menu .lead{text-align:center;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 18px}
-  /* kafelki dań: równe wiersze = równe odstępy w obu kolumnach; podkładka niżej i w prawo (jak pod nagłówkami) */
-  .dishes{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:26px;row-gap:16px}
-  .dishes .dish{margin:0;background:#fff;border-radius:16px;padding:11px 16px 12px;box-shadow:7px 7px 0 var(--sh,#ead9c8)}
+  /* czcionki lewej części mnożone przez --s: skrypt niżej dobiera największe, przy których wszystko mieści się na ekranie (03.12.2026) */
+  .menu{--s:1;--gx:0px;--gy:0px}
+  .menu{padding-top:18px;padding-right:90px;padding-left:38px}
+  .menu .ttl{text-align:center;font-size:40px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;line-height:1.25}
+  .menu .lead{text-align:center;font-size:16px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:6px 0 14px}
+  /* kafelki dań: w jednym wierszu równa wysokość; podkładka niżej i w prawo (jak pod nagłówkami) */
+  .dishes{display:grid;grid-template-columns:.94fr 1.06fr;column-gap:24px;row-gap:calc(13px + var(--gy))}
+  .dishes .dish{margin:0;background:#fff;border-radius:16px;padding:calc(8px + var(--gx)) 15px calc(9px + var(--gx));box-shadow:7px 7px 0 var(--sh,#ead9c8)}
   .dishes .dish:nth-child(4n+2),.dishes .dish:nth-child(4n+3){--sh:#cde3d3}
-  .dishes .nm{font-size:19px;letter-spacing:.07em;line-height:1.25}
-  .dishes .ds{font-size:15.5px;line-height:1.3;max-width:none;margin-top:4px}
-  .ex{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:20px}
-  .ex .eb{grid-column:1/-1;text-align:center;font-size:14.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-  .ex .box{border-radius:18px;padding:12px 18px 12px;background:var(--bg)}
+  .dishes .nm{font-size:calc(19px * var(--s));letter-spacing:.035em;line-height:1.18}
+  .dishes .ds{font-size:calc(15.5px * var(--s));line-height:1.22;max-width:none;margin-top:3px}
+  .ex{display:grid;grid-template-columns:.82fr 1.18fr;column-gap:18px;margin-top:calc(16px + var(--gy))}
+  .ex .eb{grid-column:1/-1;text-align:center;font-size:15.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+  .ex .box{border-radius:18px;padding:calc(8px + var(--gx)) 14px calc(10px + var(--gx));background:var(--bg)}
   .ex .box.a{--bg:#c3eabc} .ex .box.b{--bg:#fbda94}
-  .ex .h-md{font-size:22px;letter-spacing:.28em;margin-bottom:6px}
+  .ex .h-md{font-size:calc(21px * var(--s));letter-spacing:.24em;margin-bottom:5px;line-height:1.25}
   /* pozycje jako równe "pigułki" (białe na kolorze) - porządnie, bez mieszania kolumn */
-  .ex ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-  .ex li{background:#fff;border-radius:20px;padding:5px 14px;font-size:15.5px;font-weight:600;line-height:1.3;white-space:nowrap}
+  .ex ul{list-style:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+  .ex li{background:#fff;border-radius:24px;padding:3px 11px;font-size:calc(15.5px * var(--s));font-weight:600;line-height:1.3;white-space:nowrap}
 
-  .ex .plus{grid-column:1/-1;justify-self:center;margin-top:10px;background:#fff;border-radius:20px;padding:6px 22px;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .ex .box.a{grid-column:1;grid-row:2;align-self:stretch} .ex .box.b{grid-column:2;grid-row:2/span 2}
+  /* płatny dodatek: pod dodatkami, obok dłuższej ramki surówek (oszczędza wysokość na większe czcionki) */
+  .ex .plus{grid-column:1;grid-row:3;justify-self:stretch;align-self:end;text-align:center;margin-top:9px;background:#fff;border-radius:24px;padding:5px 10px;font-size:calc(15.5px * var(--s));font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.25}
   .ex .plus b{margin-left:8px;color:var(--name)}
-  /* dużo dań (nie mieści się w 768 px): ciaśniejsze kafelki, żeby dodatki i surówki były widoczne */
-  .menu.tight .lead{margin:6px 0 12px}
-  .menu.tight .dishes{grid-auto-rows:auto;row-gap:11px}
-  .menu.tight .dishes .dish{padding:7px 14px 8px}
-  .menu.tight .dishes .nm{font-size:17.5px}
-  .menu.tight .dishes .ds{font-size:14px;line-height:1.22;margin-top:2px}
-  .menu.tight .ex{margin-top:14px}
-  .menu.tight .ex .eb{margin-bottom:8px}
-  .menu.tight .ex .box{padding:8px 14px 10px}
-  .menu.tight .ex .h-md{font-size:19px;margin-bottom:4px}
-  .menu.tight .ex ul{gap:6px}
-  .menu.tight .ex li{font-size:14.5px;padding:3px 11px}
+
+  /* bardzo dużo dań: ciaśniejsze odstępy i równe ramki, żeby czcionka mogła zostać możliwie duża */
+  .menu.many .dishes{row-gap:calc(9px + var(--gy))}
+  .menu.many .dishes .dish{padding-top:calc(4px + var(--gx));padding-bottom:calc(5px + var(--gx))}
+  .menu.many .ex{grid-template-columns:1fr 1fr;margin-top:calc(10px + var(--gy))}
+  .menu.many .ex .eb{margin-bottom:6px}
+  .menu.many .ex .box{padding-top:calc(5px + var(--gx));padding-bottom:calc(7px + var(--gx))}
+  .menu.many .ex ul{gap:4px}
+  .menu.many .ex li{padding:1px 9px}
+  .menu.many .ex .box.a{grid-row:2} .menu.many .ex .box.b{grid-row:2}
+  .menu.many .ex .plus{grid-column:1/-1;justify-self:center;padding:2px 22px;margin-top:8px}
 
   /* ---------- przejście: organiczna fala zamiast prostej krawędzi ---------- */
   .panel{position:absolute;top:0;right:0;bottom:0;width:var(--panelW);background:var(--frame);color:var(--cream)}
@@ -150,10 +154,25 @@
 
   document.getElementById('page').innerHTML = `<div class="menu">${left}</div>${right}`;
 
-  // za dużo treści po lewej -> tryb ciasny (po załadowaniu czcionki mierzymy jeszcze raz)
-  function squeeze(){ const m=document.querySelector('.menu'), ex=m.querySelector('.ex'); m.classList.remove('tight');
-    if (ex.offsetTop + ex.offsetHeight > 756) m.classList.add('tight'); }
-  squeeze(); document.fonts && document.fonts.ready.then(squeeze);
+  // dobór czcionki: największa, przy której lewa część mieści się na ekranie; resztę miejsca rozkładamy w odstępy
+  function autosize(){
+    const m = document.querySelector('.menu'), ex = m.querySelector('.ex'), BOTTOM = 748;
+    const set = (k,v) => m.style.setProperty(k,v);
+    const end = () => ex.offsetTop + ex.offsetHeight;
+    const wide = () => [...m.querySelectorAll('.ex li')].some(li => li.offsetWidth > li.parentNode.clientWidth)
+                    || [...m.querySelectorAll('.dish,.box,.plus')].some(d => d.scrollWidth > d.clientWidth + 1);
+    const best = many => { m.classList.toggle('many', many); set('--gx','0px'); set('--gy','0px');
+      let k = 1.7;
+      for (; k > .7; k -= .01){ set('--s', k.toFixed(2)); if (end() <= BOTTOM && !wide()) break; }
+      return k; };
+    const normal = best(false);
+    if (normal < 1.05 && best(true) <= normal) best(false);   // ciasny układ tylko, gdy daje większą czcionkę
+    const rows = Math.ceil(m.querySelectorAll('.dish').length / 2), free = Math.max(0, BOTTOM - end());
+    const units = rows*2 + 2 + (rows + 1);              // wnętrza kafelków i ramek + odstępy
+    const u = Math.min(free / units, 8);
+    set('--gx', u.toFixed(1)+'px'); set('--gy', u.toFixed(1)+'px');
+  }
+  autosize(); document.fonts && document.fonts.ready.then(autosize); addEventListener('load', autosize);
 
   // tempo: ok. 38 px na sekundę, niezależnie od liczby kart
   requestAnimationFrame(() => { const t = document.querySelector('.track'); t.style.setProperty('--dur', (t.scrollHeight/2/38).toFixed(1)+'s'); });
