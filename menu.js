@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Środa", date: "02.12.26" },
+  date: { day: "Czwartek", date: "03.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -18,10 +18,14 @@ window.MENU = {
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
+    // temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy date == date.date
+    theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
     soupsMeat: [
+      { name: "pomidorowa z makaronem lub ryżem", price: "16,00", on: true },
       { name: "jarzynowa ze śmietaną", price: "16,00", on: true }
     ],
     soupsVeg: [
+      { name: "krem grzybowy", price: "16,00", on: true },
       { name: "krem z soczewicy i dyni", price: "16,00", on: true }
     ],
     soupSeason: [
@@ -29,12 +33,12 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "wątróbka drobiowa z cebulką i pieczarkami", price: "34,00", on: true },
-      { name: "kotlety mielone z kurczakiem", price: "38,00*", on: true }
+      { name: "sznycel po wiedeńsku z ćwiartką cytryny i sałatką austriacką (ziemniaczaną)", price: "44,00**", on: true },
+      { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: true }
     ],
     mainVeg: [
-      { name: "Gemüse na talerzu - grillowane warzywa: cukinia, papryka, pieczarki, marchewka", price: "36,00*", on: true },
-      { name: "kotlety ziemniaczane z sosem grzybowym", price: "34,00", on: true }
+      { name: "kotlety ziemniaczane z sosem grzybowym", price: "34,00", on: true },
+      { name: "sałatka na gorąco: grillowane warzywa z cukinią, papryką, pieczarkami i marchewką", price: "36,00*", on: true }
     ],
     fish: [
       { name: "sum w panierce smażony na masełko", price: "40,00**", on: false },
@@ -56,17 +60,17 @@ window.MENU = {
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
-      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
+      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
-      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
       { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
-      { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: true },
+      { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // ekran: opis tylko na EKRANIE (na www bez opisu)
     ]

@@ -46,6 +46,8 @@
   .sp li::before{content:"";position:absolute;left:22px;top:.5em;width:7px;height:7px;border-radius:50%;background:#000}
   .mainpill{display:block;background:var(--pill);color:var(--cream);border-radius:28px;padding:12px 30px 12px 30px;font-size:30px;font-weight:600;margin:10px 0 40px;width:max-content;max-width:100%}
   .mainpill::before{content:"\2022";margin-right:18px}
+  /* temat dnia, np. czwartkowa podróż kulinarna */
+  .theme{font-size:25px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.5;margin:-20px 0 28px}
   .foot{background:var(--cream);font-size:15.5px;font-weight:500;line-height:1.4;padding:10px 22px;margin-top:10px;display:inline-block}
 
   /* ---------- pasek ---------- */
