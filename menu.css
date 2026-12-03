@@ -32,7 +32,7 @@
   .spec>.strip{position:absolute;z-index:0}
   .titlebar{display:flex;align-items:center;gap:22px}
   .dot{width:60px;height:60px;border-radius:50%;background:var(--brown);margin-top:-4px}
-  .cols{display:grid;grid-template-columns:600px 1fr;column-gap:20px;margin-top:6px}
+  .cols{display:grid;grid-template-columns:580px minmax(0,1fr);column-gap:20px;margin-top:6px}
   /* prawa kolumna specjałów (danie główne) zawsze wyśrodkowana w pionie, odstępy wewnątrz bez zmian (02.12.2026) */
   .cols>.rcol{display:flex;flex-direction:column;justify-content:center}
   .cols>.rcol>*{flex:none}
@@ -44,7 +44,7 @@
   .sp{list-style:none}
   .sp li{position:relative;padding-left:46px;font-size:29px;font-weight:700;text-transform:uppercase;line-height:1.15;margin:0 0 10px}
   .sp li::before{content:"";position:absolute;left:22px;top:.5em;width:7px;height:7px;border-radius:50%;background:#000}
-  .mainpill{display:block;background:var(--pill);color:var(--cream);border-radius:28px;padding:12px 30px 12px 30px;font-size:30px;font-weight:600;margin:10px 0 40px;width:max-content;max-width:100%}
+  .mainpill{display:block;background:var(--pill);color:var(--cream);border-radius:28px;padding:12px 28px;font-size:26px;font-weight:600;margin:10px 0 40px;width:max-content;max-width:100%}
   .mainpill::before{content:"\2022";margin-right:18px}
   /* temat dnia, np. czwartkowa podróż kulinarna */
   .theme{font-size:25px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.5;margin:-20px 0 28px}
