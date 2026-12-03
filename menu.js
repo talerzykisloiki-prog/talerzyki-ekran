@@ -120,7 +120,8 @@ window.MENU = {
     ]},
     { id: "cakes", col: "L", title: "ciasta", ask: true, items: [   // ask: desery ZAWSZE pytamy rano
       { name: "mus chałwowy", price: "16,-", on: false },
-      { name: "sernik keto", price: "18,-", on: true,
+      { name: "sernik z musem piernikowym", price: "18,-", on: true },
+      { name: "sernik keto", price: "18,-", on: false, catalogOnly: true,
         desc: "FIT i KETO: bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
       { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
@@ -165,7 +166,7 @@ window.MENU = {
       { tag: "abonament obiadowy", big: "10 = 300 zł", title: "10 obiadów za 300 zł", text: "Tylko 30 zł za obiad. Zapytaj przy kasie.", img: "img/bitka.jpg", on: true },
       { tag: "mniejszy głód?", big: "½", title: "Połowa porcji 30% taniej", text: "Każde danie obiadowe także w połowie porcji.", color: "green", on: true },
       { tag: "słoiki", title: "Obiad w słoiku na wynos", text: "Domowe dania bez konserwantów. Podgrzej i gotowe.", img: "img/sloiki.jpg", on: true },
-      { tag: "na słodko", title: "Naleśniki i sernik keto", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
+      { tag: "na słodko", title: "Naleśniki i sernik z musem piernikowym", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
     ]
   },
 
