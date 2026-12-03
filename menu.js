@@ -34,7 +34,7 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "sznycel po wiedeńsku z ćwiartką cytryny i sałatką austriacką (ziemniaczaną)", price: "44,00**", on: true },
-      { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: true }
+      { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: false }
     ],
     mainVeg: [
       { name: "kotlety ziemniaczane z sosem grzybowym", price: "34,00", on: true },
