@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Czwartek", date: "03.12.26" },
+  date: { day: "Piątek", date: "04.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -21,33 +21,29 @@ window.MENU = {
     // temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy date == date.date
     theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
     soupsMeat: [
-      { name: "pomidorowa z makaronem lub ryżem", price: "16,00", on: true },
-      { name: "jarzynowa ze śmietaną", price: "16,00", on: true }
+      { name: "gulaszowa", price: "16,00", on: true },
+      { name: "pomidorowa z makaronem lub ryżem", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem grzybowy", price: "16,00", on: true },
-      { name: "krem z soczewicy i dyni", price: "16,00", on: true }
+      { name: "krem z białych warzyw", price: "16,00", on: true }
     ],
     soupSeason: [
-      { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
+      { name: "rosół drobiowo-wołowy z lanymi kluseczkami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "sznycel po wiedeńsku z ćwiartką cytryny i sałatką austriacką (ziemniaczaną)", price: "44,00**", on: true },
-      { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: false }
+      { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: true }
     ],
     mainVeg: [
-      { name: "kotlety ziemniaczane z sosem grzybowym", price: "34,00", on: true },
-      { name: "sałatka na gorąco: grillowane warzywa z cukinią, papryką, pieczarkami i marchewką", price: "36,00*", on: true }
+      { name: "placki ziemniaczane ze śmietaną", price: "34,00", on: true },
+      { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: true }
     ],
     fish: [
-      { name: "sum w panierce smażony na masełko", price: "40,00**", on: false },
-      { name: "dorsz w sosie śmietanowo-cytrynowym", price: "40,00**", on: false }
+      { name: "pieczona ryba z ziołami w sosie śmietanowym", price: "40,00**", on: true }
     ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "naleśniki cynamonki",
     sweet: [
-      { name: "2 szt. naleśników z masą jabłkowo-cynamonową z sosem jogurtowym z naturalną wanilią i owocami", short: "naleśniki cynamonki", price: "22,00", on: true, noSides: true }
     ],
     footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
   },
@@ -61,15 +57,15 @@ window.MENU = {
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
-      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
+      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
-      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
+      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: false },
       { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // opis na www i EKRANIE (od 03.12.26)
@@ -135,9 +131,9 @@ window.MENU = {
 
     { id: "pasta", col: "R", title: "makarony", mark: "**",
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
-      { name: "ZIELONY", price: "32,-", on: false, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
-      { name: "beżowy", price: "30,-/ *34,00", on: false, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: false, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
+      { name: "beżowy", price: "30,-/ *34,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
+      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
