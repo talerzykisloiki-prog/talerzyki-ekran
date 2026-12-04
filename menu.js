@@ -80,12 +80,12 @@ window.MENU = {
     sides: [
       { name: "ziemniaki tłuczone", on: true },                 // od 01.12.2026 zamiast młodych
       { name: "młode ziemniaczki z koperkiem", on: false },
-      { name: "kopytka", on: false },                            // dodane 03.12.2026
+      { name: "kopytka", on: true },                            // dodane 03.12.2026
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
       { name: "kasza gryczana niepalona", on: true },
-      { name: "kasza kus kus", on: true },
-      { name: "kasza perłowa", on: true }
+      { name: "kasza kus kus", on: false },
+      { name: "kasza perłowa", on: false }
     ],
     salads: [
       { name: "buraczki z cebulką", on: false },
