@@ -32,7 +32,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: true }
+      { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: false }
     ],
     mainVeg: [
       { name: "placki ziemniaczane ze śmietaną", price: "34,00", on: true },
