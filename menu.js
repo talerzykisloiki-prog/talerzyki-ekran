@@ -39,11 +39,12 @@ window.MENU = {
       { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: true }
     ],
     fish: [
-      { name: "pieczona ryba z ziołami w sosie śmietanowym", price: "40,00**", on: true }
+      { name: "pieczona ryba (morszczuk) z ziołami w sosie śmietanowym", price: "40,00**", on: true }
     ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "naleśniki cynamonki",
     sweet: [
+      { name: "2 szt. naleśników z masą jabłkowo-cynamonową z sosem jogurtowym z naturalną wanilią i owocami", short: "naleśniki cynamonki", price: "22,00", on: true, noSides: true }
     ],
     footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
   },
@@ -58,7 +59,7 @@ window.MENU = {
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: false },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
@@ -79,15 +80,15 @@ window.MENU = {
     sides: [
       { name: "ziemniaki tłuczone", on: true },                 // od 01.12.2026 zamiast młodych
       { name: "młode ziemniaczki z koperkiem", on: false },
-      { name: "kopytka", on: true },                            // dodane 03.12.2026
+      { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
       { name: "kasza gryczana niepalona", on: true },
-      { name: "kasza kus kus", on: false },
-      { name: "kasza perłowa", on: false }
+      { name: "kasza kus kus", on: true },
+      { name: "kasza perłowa", on: true }
     ],
     salads: [
-      { name: "buraczki z cebulką", on: true },
+      { name: "buraczki z cebulką", on: false },
       { name: "mizeria", on: true },
       { name: "marchewka z jabłkiem i selerem", on: true },
       { name: "kapusta kiszona", on: true },
@@ -117,10 +118,10 @@ window.MENU = {
     ]},
     { id: "cakes", col: "L", title: "ciasta", ask: true, items: [   // ask: desery ZAWSZE pytamy rano
       { name: "mus chałwowy", price: "16,-", on: false },
-      { name: "sernik z musem piernikowym", price: "18,-", on: true },
-      { name: "sernik keto", price: "18,-", on: false, catalogOnly: true,
-        desc: "FIT i KETO: bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
-      { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
+      { name: "sernik z musem piernikowym", price: "18,-", on: false },
+      { name: "sernik bezglutenowy", price: "18,-", on: true,
+        desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
+      { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
       { name: "tiramisu", price: "10,-", on: false, catalogOnly: true, desc: "" },
@@ -163,7 +164,7 @@ window.MENU = {
       { tag: "abonament obiadowy", big: "10 = 300 zł", title: "10 obiadów za 300 zł", text: "Tylko 30 zł za obiad. Zapytaj przy kasie.", img: "img/bitka.jpg", on: true },
       { tag: "mniejszy głód?", big: "½", title: "Połowa porcji 30% taniej", text: "Każde danie obiadowe także w połowie porcji.", color: "green", on: true },
       { tag: "słoiki", title: "Obiad w słoiku na wynos", text: "Domowe dania bez konserwantów. Podgrzej i gotowe.", img: "img/sloiki.jpg", on: true },
-      { tag: "na słodko", title: "Naleśniki i sernik z musem piernikowym", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
+      { tag: "na słodko", title: "Naleśniki i sernik bezglutenowy", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
     ]
   },
 
