@@ -101,13 +101,13 @@ window.MENU = {
   // ---------- SEKCJE (kolumna L = lewa, R = prawa) ----------
   sections: [
     { id: "salads", col: "L", title: "sałatki", items: [
-      { name: "kurczak klasyk", price: "32,-", on: true,
+      { name: "kurczak klasyk", price: "34,-", on: true,
         desc: "Delikatny grillowany kurczak na miksie świeżych sałat z chrupiącymi warzywami, podawany z sosem ziołowym i jogurtowo-ziołowym." },
       { name: "Fit Gyros", price: "34,-", on: true,
         desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
       { name: "Hallo halloumi", price: "34,-", on: true,
         desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny." },
-      { name: "Gemüse na talerzu", price: "36,-", on: true,
+      { name: "Gemüse na talerzu", price: "34,-", on: true,
         desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,-" }
     ]},
     { id: "sweet", col: "L", title: "na słodko", items: [
@@ -133,7 +133,7 @@ window.MENU = {
     { id: "pasta", col: "R", title: "makarony", mark: "**",
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
-      { name: "beżowy", price: "30,-/ *34,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
+      { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
       { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
