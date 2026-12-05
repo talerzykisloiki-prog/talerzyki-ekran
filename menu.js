@@ -25,7 +25,7 @@ window.MENU = {
       { name: "pomidorowa z makaronem lub ryżem", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem z białych warzyw", price: "16,00", on: true }
+      { name: "krem z białych warzyw", price: "16,00", on: false }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z makaronem", price: "16,00", on: true }
@@ -34,7 +34,7 @@ window.MENU = {
     mainMeat: [
       { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: false },
       { name: "burrito z mięsem z karkówki", price: "36,00*", on: true },
-      { name: "zrazy z karkówki z sosem pieczeniowym", price: "35,00", on: true }
+      { name: "zrazy z karkówki z sosem pieczeniowym", price: "35,00", on: false }
     ],
     mainVeg: [
       { name: "placki ziemniaczane ze śmietaną", price: "34,00", on: false },
@@ -136,7 +136,7 @@ window.MENU = {
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
       { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "Spaghetti bolognese", price: "30,-", on: false, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
