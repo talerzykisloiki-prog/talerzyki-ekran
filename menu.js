@@ -21,7 +21,7 @@ window.MENU = {
     // temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy date == date.date
     theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
     soupsMeat: [
-      { name: "gulaszowa", price: "16,00", on: true },
+      { name: "gulaszowa", price: "16,00", on: false },
       { name: "pomidorowa z makaronem lub ryżem", price: "16,00", on: true }
     ],
     soupsVeg: [
