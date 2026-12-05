@@ -109,7 +109,7 @@ window.MENU = {
         desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
       { name: "Hallo halloumi", price: "34,-", on: true,
         desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny." },
-      { name: "Gemüse na talerzu", price: "34,-", on: true,
+      { name: "Gemüse na talerzu", price: "34,-", on: false,
         desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,-" }
     ]},
     { id: "sweet", col: "L", title: "na słodko", items: [
