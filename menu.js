@@ -28,7 +28,7 @@ window.MENU = {
       { name: "krem z białych warzyw", price: "16,00", on: true }
     ],
     soupSeason: [
-      { name: "rosół drobiowo-wołowy z lanymi kluseczkami", price: "16,00", on: true }
+      { name: "rosół drobiowo-wołowy z makaronem", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
