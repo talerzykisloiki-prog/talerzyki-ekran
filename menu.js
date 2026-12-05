@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Piątek", date: "04.12.26" },
+  date: { day: "Sobota", date: "05.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -36,7 +36,7 @@ window.MENU = {
     ],
     mainVeg: [
       { name: "placki ziemniaczane ze śmietaną", price: "34,00", on: false },
-      { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: true }
+      { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: false }
     ],
     fish: [
       { name: "pieczona ryba (morszczuk) z ziołami w sosie śmietanowym", price: "40,00**", on: true }
@@ -78,8 +78,8 @@ window.MENU = {
     banner: "dodatki do dań obiadowych już w cenie, wybierz takie jakie lubisz!",
     ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true },   // płatny dodatek, tylko EKRAN (02.12.2026)
     sides: [
-      { name: "ziemniaki tłuczone", on: true },                 // od 01.12.2026 zamiast młodych
-      { name: "młode ziemniaczki z koperkiem", on: false },
+      { name: "ziemniaki tłuczone", on: false },
+      { name: "młode ziemniaczki z koperkiem", on: true },
       { name: "kopytka", on: true },                            // dodane 03.12.2026
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
