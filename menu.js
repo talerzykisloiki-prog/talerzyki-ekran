@@ -32,11 +32,13 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: false }
+      { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: true },
+      { name: "burrito z mięsem z karkówki", price: "36,00*", on: true },
+      { name: "zrazy z karkówki z sosem pieczeniowym", price: "35,00", on: true }
     ],
     mainVeg: [
       { name: "placki ziemniaczane ze śmietaną", price: "34,00", on: false },
-      { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: false }
+      { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: true }
     ],
     fish: [
       { name: "pieczona ryba (morszczuk) z ziołami w sosie śmietanowym", price: "40,00**", on: true }
@@ -59,10 +61,10 @@ window.MENU = {
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: false },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
-      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
