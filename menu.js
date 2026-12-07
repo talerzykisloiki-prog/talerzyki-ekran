@@ -78,7 +78,7 @@ window.MENU = {
       { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
-      { name: "kasza gryczana niepalona", on: false },
+      { name: "kasza gryczana niepalona", on: true },
       { name: "kasza kus kus", on: false },
       { name: "kasza perłowa", on: false }
     ],
