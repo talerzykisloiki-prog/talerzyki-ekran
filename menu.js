@@ -75,7 +75,7 @@ window.MENU = {
     sides: [
       { name: "ziemniaki tłuczone", on: false },
       { name: "młode ziemniaczki z koperkiem", on: true },
-      { name: "kopytka", on: true },                            // dodane 03.12.2026
+      { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
       { name: "kasza gryczana niepalona", on: false },
