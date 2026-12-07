@@ -74,7 +74,7 @@ window.MENU = {
     ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true },   // płatny dodatek, tylko EKRAN (02.12.2026)
     sides: [
       { name: "ziemniaki tłuczone", on: false },
-      { name: "młode ziemniaczki z koperkiem", on: true },
+      { name: "ziemniaczki z koperkiem", on: true },
       { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true },
       { name: "kasza bulgur", on: true },
@@ -87,7 +87,7 @@ window.MENU = {
       { name: "mizeria", on: false },
       { name: "marchewka z jabłkiem i selerem", on: true },
       { name: "kapusta kiszona", on: true },
-      { name: "ogórki kiszone", on: true },
+      { name: "ogórki kiszone", on: false },
       { name: "sałatka ze świeżych warzyw i winegret", on: true },
       { name: "biała kapusta z marchewką", on: true }
     ]
