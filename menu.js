@@ -51,8 +51,8 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
-      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
+      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
@@ -61,7 +61,7 @@ window.MENU = {
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
+      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: false },
       { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // opis na www i EKRANIE (od 03.12.26)
