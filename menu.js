@@ -27,7 +27,7 @@ window.MENU = {
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: true }
     ],
     soupSeason: [
-      { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
+      { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: false }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
