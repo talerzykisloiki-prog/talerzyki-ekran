@@ -83,7 +83,7 @@ window.MENU = {
       { name: "kasza perłowa", on: false }
     ],
     salads: [
-      { name: "buraczki z cebulką", on: false },
+      { name: "buraczki z cebulką", on: true },
       { name: "mizeria", on: false },
       { name: "marchewka z jabłkiem i selerem", on: true },
       { name: "kapusta kiszona", on: true },
