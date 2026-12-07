@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Sobota", date: "05.12.26" },
+  date: { day: "Poniedziałek", date: "07.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -20,34 +20,27 @@ window.MENU = {
   specials: {
     // temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy date == date.date
     theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
-    soupsMeat: [
-      { name: "gulaszowa", price: "16,00", on: false },
-      { name: "pomidorowa z makaronem lub ryżem", price: "16,00", on: true }
-    ],
+    // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
+    soupSeasonTop: "07.12.26",
+    soupsMeat: [],
     soupsVeg: [
-      { name: "krem z białych warzyw", price: "16,00", on: false }
+      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: true }
     ],
     soupSeason: [
-      { name: "rosół drobiowo-wołowy z makaronem", price: "16,00", on: true }
+      { name: "rosół drobiowo-wołowy z lanymi kluseczkami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "gulasz z plackami ziemniaczanymi", price: "38,00*", on: false },
-      { name: "burrito z mięsem z karkówki", price: "36,00*", on: true },
-      { name: "zrazy z karkówki z sosem pieczeniowym", price: "35,00", on: false }
+      { name: "chili con carne z ryżem", price: "34,00", on: true },
+      { name: "potrawka z kurczaka z kolorową papryką i groszkiem", price: "35,00", on: true }
     ],
     mainVeg: [
-      { name: "placki ziemniaczane ze śmietaną", price: "34,00", on: false },
-      { name: "wrap z falafelem własnej roboty z sosem jogurtowym", price: "34,00", on: true }
+      { name: "krokiety z kapustą i pieczarkami oraz gorącym barszczem do picia", price: "37,00*", on: true }
     ],
-    fish: [
-      { name: "pieczona ryba (morszczuk) z ziołami w sosie śmietanowym", price: "40,00**", on: true }
-    ],
+    fish: [],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
-    sweetTitle: "naleśniki cynamonki",
-    sweet: [
-      { name: "2 szt. naleśników z masą jabłkowo-cynamonową z sosem jogurtowym z naturalną wanilią i owocami", short: "naleśniki cynamonki", price: "22,00", on: true, noSides: true }
-    ],
+    sweetTitle: "na słodko",
+    sweet: [],
     footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
   },
 
@@ -58,12 +51,12 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
-      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
+      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
@@ -112,6 +105,12 @@ window.MENU = {
       { name: "Gemüse na talerzu", price: "34,-", on: false,
         desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,-" }
     ]},
+    { id: "wraps", col: "L", title: "wrapy", items: [   // dodane 07.12.2026
+      { name: "grill kurczak", price: "32,-", on: true, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
+      { name: "słodkie halloumi", price: "32,-", on: true, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
+      { name: "orientalny", price: "34,-", on: true, desc: "Chrupiący kurczak w panierce sezamowej z sosem mango-chilli z warzywami." },
+      { name: "szarpane z pieca", price: "34,-", on: true, desc: "Pieczone aromatyczne mięso z karkówki z warzywami i sosem gyrosowym. Łagodny lub na ostro." }
+    ]},
     { id: "sweet", col: "L", title: "na słodko", items: [
       { name: "naleśniki", price: "22,-", on: true,
         desc: "2 szt. naleśników zielonych z owocami i polewą do wyboru:",
@@ -123,6 +122,7 @@ window.MENU = {
       { name: "sernik z musem piernikowym", price: "18,-", on: false },
       { name: "sernik bezglutenowy", price: "18,-", on: true,
         desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
+      { name: "mus truskawkowy z panna cottą", price: "12,-", on: true, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
       { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
@@ -136,7 +136,7 @@ window.MENU = {
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
       { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: false, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
@@ -180,13 +180,13 @@ window.MENU = {
   //  Panierowany i schabowy to OSOBNE mięso - nie należą do "kurczak grillowany".
   skladniki: {
     "kurczak grillowany": {
-      off:  ["filet drobiowy grill", "kurczak klasyk", "Fit Gyros"],
+      off:  ["filet drobiowy grill", "kurczak klasyk", "Fit Gyros", "grill kurczak"],
       note: { "ZIELONY": "Dziś tylko z fetą.", "beżowy": "Dziś bez kurczaka.", "ZIELONe": "Dziś tylko z fetą.", "Gemüse na talerzu": "Dziś bez wersji z kurczakiem." },
       kasa: ["Filet drobiowy grill", "Sałatka kurczak", "Fit gyros", "Makaron w sosie grzybowym z Kurczakiem", "Gemüse na talerzu z kurczakiem",
-             "Filet grill z sosem grzybowym", "Filet grill ze szpinakiem"],
+             "Filet grill z sosem grzybowym", "Filet grill ze szpinakiem", "Wrap grill kurczak"],
       pyszne: ["Filet drobiowy grillowany z sosem grzybowym", "Filet drobiowy grillowany ze szpinakiem", "Sałatka z kurczakiem", "Fit gyros z kurczakiem",
                "Makaron ze szpinakiem i kurczakiem", "Makaron w sosie grzybowym i grillowanym kurczakiem", "Naleśniki ze szpinakiem i kurczakiem",
-               "Gemüse na talerzu z kurczakiem"],
+               "Gemüse na talerzu z kurczakiem", "Wrap grill kurczak"],
       obiad: ["filet-grill", "kurczak-klasyk", "fit-gyros", "fx-klasyk", "fx-gyros", "fx-nal-kurczak", "fx-zielony-kurczak", "fx-bezowy-kurczak", "fx-wrap-kurczak", "fx-ciepla-kurczak"],
       szukaj: "grill"
     }
