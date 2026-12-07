@@ -84,7 +84,7 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true },
-      { name: "mizeria", on: false },
+      { name: "mizeria", on: true },
       { name: "marchewka z jabłkiem i selerem", on: true },
       { name: "kapusta kiszona", on: true },
       { name: "ogórki kiszone", on: false },
