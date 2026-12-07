@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "01.12.26", items: ["kurczak grillowany"] },
+  brakSkladnika: { date: "07.12.26", items: ["kurczak grillowany"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -32,7 +32,7 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "chili con carne z ryżem", price: "34,00", on: true },
-      { name: "potrawka z kurczaka z kolorową papryką i groszkiem", price: "35,00", on: true }
+      { name: "potrawka z kurczaka z kolorową papryką i groszkiem", price: "35,00", on: false }
     ],
     mainVeg: [
       { name: "krokiety z kapustą i pieczarkami oraz gorącym barszczem do picia", price: "37,00*", on: true }
@@ -54,8 +54,8 @@ window.MENU = {
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
-      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: false },
+      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: true },
@@ -108,7 +108,7 @@ window.MENU = {
     { id: "wraps", col: "L", title: "wrapy", items: [   // dodane 07.12.2026
       { name: "grill kurczak", price: "32,-", on: true, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
       { name: "słodkie halloumi", price: "32,-", on: true, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
-      { name: "orientalny", price: "34,-", on: true, desc: "Chrupiący kurczak w panierce sezamowej z sosem mango-chilli z warzywami." },
+      { name: "orientalny", price: "34,-", on: false, desc: "Chrupiący kurczak w panierce sezamowej z sosem mango-chilli z warzywami." },
       { name: "szarpane z pieca", price: "34,-", on: true, desc: "Pieczone aromatyczne mięso z karkówki z warzywami i sosem gyrosowym. Łagodny lub na ostro." }
     ]},
     { id: "sweet", col: "L", title: "na słodko", items: [
