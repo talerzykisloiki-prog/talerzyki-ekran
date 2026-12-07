@@ -134,9 +134,9 @@ window.MENU = {
 
     { id: "pasta", col: "R", title: "makarony", mark: "**",
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
-      { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
-      { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "ZIELONY", price: "32,-", on: false, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
+      { name: "beżowy", price: "32,-/ *36,00", on: false, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
+      { name: "Spaghetti bolognese", price: "30,-", on: false, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
