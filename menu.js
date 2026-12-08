@@ -110,7 +110,8 @@ window.MENU = {
       { name: "grill kurczak", price: "32,-", on: true, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
       { name: "słodkie halloumi", price: "32,-", on: true, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
       { name: "orientalny", price: "34,-", on: false, desc: "Chrupiący kurczak w panierce sezamowej z sosem mango-chilli z warzywami." },
-      { name: "szarpane z pieca", price: "34,-", on: true, desc: "Pieczone aromatyczne mięso z karkówki z warzywami i sosem gyrosowym. Łagodny lub na ostro." }
+      // 08.12.2026: szarpane domyślnie NIE MA (częściej go brak niż jest). on:true tylko, gdy ktoś napisze, że jest; następnego dnia znów on:false. Nie pytać.
+      { name: "szarpane z pieca", price: "34,-", on: false, desc: "Pieczone aromatyczne mięso z karkówki z warzywami i sosem gyrosowym. Łagodny lub na ostro." }
     ]},
     { id: "sweet", col: "L", title: "na słodko", items: [
       { name: "naleśniki", price: "22,-", on: true,
