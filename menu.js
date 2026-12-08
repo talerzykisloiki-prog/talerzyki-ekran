@@ -24,7 +24,7 @@ window.MENU = {
     soupSeasonTop: "07.12.26",
     soupsMeat: [],
     soupsVeg: [
-      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: true }
+      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
@@ -35,7 +35,7 @@ window.MENU = {
       { name: "potrawka z kurczaka z kolorową papryką i groszkiem", price: "35,00", on: true }
     ],
     mainVeg: [
-      { name: "kotlety ziemniaczane z sosem paprykowym i zielonym groszkiem", price: "34,00", on: true },
+      { name: "kotlety ziemniaczane z sosem paprykowym i zielonym groszkiem", price: "34,00", on: false },
       { name: "sałatka z grillowanych warzyw na ciepło", price: "36,00", on: true, noSides: true }
     ],
     fish: [],
