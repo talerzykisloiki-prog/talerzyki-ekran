@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "08.12.26", items: ["wątróbka"] },
+  brakSkladnika: { date: "08.12.26", items: ["wątróbka", "bitka"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -195,6 +195,13 @@ window.MENU = {
                "Gemüse na talerzu z kurczakiem", "Wrap grill kurczak"],
       obiad: ["filet-grill", "kurczak-klasyk", "fit-gyros", "fx-klasyk", "fx-gyros", "fx-nal-kurczak", "fx-zielony-kurczak", "fx-bezowy-kurczak", "fx-wrap-kurczak", "fx-ciepla-kurczak"],
       szukaj: "grill"
+    },
+    "bitka": {
+      off:  ["bitka w sosie"],
+      kasa: ["Bitka w sosie", "Bitka z karkówki"],   // "Bitka z karkówki" = Dodatki do BIG MIXA; słoik "Bitka" nie ruszamy
+      pyszne: ["Bitka z karkówki w sosie pieczeniowym"],
+      obiad: ["bitka"],
+      szukaj: "bitk"
     },
     "wątróbka": {
       off:  ["wątróbka drobiowa"],
