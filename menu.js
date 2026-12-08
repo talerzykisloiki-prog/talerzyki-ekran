@@ -89,7 +89,7 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: true, std: true },
+      { name: "mizeria", on: false, std: true },
       { name: "marchewka z jabłkiem i selerem", on: true, std: true },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: false, std: true },          // 08.12.26 dziś nie ma
