@@ -59,25 +59,25 @@
   .menu.many .ex .plus{grid-column:1/-1;justify-self:center;padding:2px 22px;margin-top:8px}
 
   /* wyróżniony płatny dodatek (08.12.2026): pas przez całą szerokość, tylko w dniu extras.ekranExtra.promo */
-  .ex .promo{grid-column:1/-1;grid-row:3;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;height:72px;margin-top:12px;
-             background:#154a31;border:4px solid #fcc761;border-radius:22px;color:#fff;box-shadow:0 6px 16px rgba(21,74,49,.35);animation:glow 2.2s ease-in-out infinite}
+  .ex .promo{grid-column:1/-1;grid-row:3;position:relative;display:flex;align-items:center;justify-content:flex-end;height:104px;margin-top:12px;
+             border-radius:20px;overflow:hidden;background:#17120d;color:#fff;box-shadow:0 12px 26px rgba(60,36,10,.38)}
+  .promo .pic{position:absolute;left:0;top:0;bottom:0;width:52%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+  .promo .pic img{width:100%;height:100%;object-fit:cover;display:block;animation:slow 11s ease-in-out infinite alternate}
+  .promo .frame{position:absolute;inset:6px;border:1.5px solid rgba(232,190,110,.75);border-radius:15px;pointer-events:none}
+  .promo .tx{position:relative;text-align:center;text-transform:uppercase;white-space:nowrap;line-height:1.15}
+  .promo .tx small{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.42em;color:#e8be6e;margin-bottom:5px}
+  .promo .tx small:before,.promo .tx small:after{content:"";width:34px;height:1.5px;background:#e8be6e}
+  .promo .tx strong{display:block;font-size:28px;font-weight:700;letter-spacing:.09em;color:#fff8ec}
+  .promo .price{position:relative;margin:0 30px 0 26px;padding-left:24px;border-left:1.5px solid rgba(232,190,110,.6);text-align:center;white-space:nowrap}
+  .promo .price b{display:block;font-size:44px;font-weight:700;line-height:1;background:linear-gradient(100deg,#d9a448 30%,#fff2c4 48%,#d9a448 66%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3.4s linear infinite}
+  .promo .price i{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#cdbb99;margin-top:4px}
+  .promo .steam{position:absolute;bottom:8px;width:46px;height:86px;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;filter:blur(5px);opacity:0;animation:steam 4.2s ease-in-out infinite;pointer-events:none}
+  @keyframes slow{from{transform:scale(1.03)}to{transform:scale(1.18) translate(3%,-2%)}}
+  @keyframes gold{from{background-position:100% 0}to{background-position:-50% 0}}
+  @keyframes steam{0%{opacity:0;transform:translateY(22px)}45%{opacity:.4}100%{opacity:0;transform:translateY(-22px)}}
   .ex.promo-on .box.b,.menu.many .ex.promo-on .box.b{grid-row:2}
   .ex.promo-on,.menu.many .ex.promo-on{grid-template-columns:.76fr 1.24fr}
   .ex.promo-on li{padding:1px 9px} .ex.promo-on ul{gap:4px} .ex.promo-on .box{padding-top:5px;padding-bottom:8px}
-  .promo .tx{text-align:center;text-transform:uppercase;line-height:1.1;white-space:nowrap}
-  .promo .tx small{display:block;font-size:15px;font-weight:700;letter-spacing:.34em;color:#fcc761}
-  .promo .tx strong{display:block;font-size:29px;font-weight:700;letter-spacing:.05em}
-  .promo .tag5{background:#ffd23f;color:#111;border-radius:14px;padding:6px 16px;font-size:34px;font-weight:700;line-height:1.1;white-space:nowrap;animation:pop 2.2s ease-in-out infinite}
-  .promo .veg{width:50px;height:50px;flex:none;animation:hop 1.8s ease-in-out infinite}
-  .promo .veg:nth-of-type(2){animation-delay:.25s} .promo .veg:nth-of-type(3){animation-delay:.5s} .promo .veg:nth-of-type(4){animation-delay:.75s}
-  .promo .steam{position:absolute;top:-24px;width:26px;height:36px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0;animation:steam 2.8s ease-out infinite;pointer-events:none}
-  .promo .shine{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none}
-  .promo .shine:before{content:"";position:absolute;top:0;bottom:0;left:0;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:sweep 3.6s ease-in-out infinite}
-  @keyframes glow{0%,100%{border-color:#fcc761}50%{border-color:#ff7a1a}}
-  @keyframes pop{0%,55%,100%{transform:rotate(-4deg) scale(1)}70%{transform:rotate(3deg) scale(1.18)}85%{transform:rotate(-4deg) scale(1.04)}}
-  @keyframes hop{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
-  @keyframes steam{0%{opacity:0;transform:translateY(14px)}35%{opacity:.95}100%{opacity:0;transform:translateY(-14px)}}
-  @keyframes sweep{0%{transform:translateX(-120px)}60%,100%{transform:translateX(900px)}}
 
   /* ---------- przejście: organiczna fala zamiast prostej krawędzi ---------- */
   .panel{position:absolute;top:0;right:0;bottom:0;width:var(--panelW);background:var(--frame);color:var(--cream)}
@@ -122,7 +122,7 @@
   .card .more{font-weight:700;color:var(--frame)}
   .card.yellow{background:var(--yellow)} .card.green{background:var(--green)}
 
-  @media (prefers-reduced-motion:reduce){.track,.card .ph img,.wave .ghost,.phead b,.promo,.promo *,.promo .shine:before{animation:none}}
+  @media (prefers-reduced-motion:reduce){.track,.card .ph img,.wave .ghost,.phead b,.promo *{animation:none}}
 </style>
 </head>
 <body>
@@ -147,19 +147,12 @@
   const len = it => (it.name + (it.ekran || it.desc || '')).length;
   const paired = a => [...a].sort((x,y) => len(x) - len(y));
   // płatny dodatek: w dniu `promo` duży pas z ruchem, w inne dni zwykła biała pigułka
-  const V = body => `<svg class="veg" viewBox="0 0 64 64">${body}</svg>`;
-  const VEG = {
-    cukinia: V('<path d="M10 46C8 38 38 10 48 12C58 14 56 24 46 34C34 46 16 58 10 46Z" fill="#6fbf3b"/><path d="M17 45C24 37 38 24 47 18" stroke="#c9ef8f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M47 13L54 5" stroke="#b98a3c" stroke-width="6" stroke-linecap="round"/>'),
-    papryka: V('<path d="M32 20C46 10 60 20 56 38C53 52 44 60 38 55C34 52 30 52 26 55C20 60 11 52 8 38C4 20 18 10 32 20Z" fill="#e8402c"/><path d="M32 20C32 12 36 8 41 6" stroke="#6fbf3b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M16 28C14 34 15 40 18 45" stroke="#ff9c8c" stroke-width="4" fill="none" stroke-linecap="round"/>'),
-    pieczarka: V('<path d="M24 32H40L43 54C43 60 21 60 21 54Z" fill="#fdf1dc"/><path d="M6 32C6 14 18 8 32 8C46 8 58 14 58 32C58 38 6 38 6 32Z" fill="#d9a56b"/><path d="M16 24C19 18 24 15 29 15" stroke="#f3d3a8" stroke-width="4" fill="none" stroke-linecap="round"/>'),
-    marchewka: V('<path d="M40 18C52 24 50 32 40 40L8 58L24 28C30 18 34 15 40 18Z" fill="#ff8a1f"/><path d="M24 36L31 40M32 26L40 31" stroke="#c95f00" stroke-width="3" stroke-linecap="round"/><path d="M42 20L46 5M43 21L58 10M44 23L60 24" stroke="#6fbf3b" stroke-width="5" stroke-linecap="round"/>')
-  };
-  const steam = (x,d) => `<svg class="steam" style="left:${x}%;animation-delay:${d}s" viewBox="0 0 26 36"><path d="M13 34C3 26 23 20 13 12C8 8 11 4 14 2"/></svg>`;
+  const steam = (x,d) => `<svg class="steam" style="left:${x}%;animation-delay:${d}s" viewBox="0 0 46 86"><path d="M22 80C6 64 42 52 24 36C12 24 32 18 26 6"/></svg>`;
   const now = new Date(), p2 = n => String(n).padStart(2,'0'), today = `${p2(now.getDate())}.${p2(now.getMonth()+1)}.${p2(now.getFullYear()%100)}`;
   const X = M.extras.ekranExtra, xOn = X && X.on !== false, promo = xOn && X.promo === today;
   const extra = !xOn ? '' : !promo ? `<div class="plus">${esc(X.name)} <b>${esc(X.price)}</b></div>`
-    : `<div class="promo"><span class="shine"></span>${steam(7,0)}${steam(27,1.1)}${steam(70,.5)}${steam(91,1.7)}${VEG.cukinia}${VEG.papryka}
-       <div class="tx"><small>dobierz do obiadu</small><strong>${esc(X.name)}</strong></div><div class="tag5">+${esc(X.price)}</div>${VEG.pieczarka}${VEG.marchewka}</div>`;
+    : `<div class="promo"><div class="pic"><img src="img/warzywa.jpg" alt=""></div>${steam(8,0)}${steam(19,1.4)}${steam(30,2.8)}<span class="frame"></span>
+       <div class="tx"><small>prosto z grilla</small><strong>${esc(X.name)}</strong></div><div class="price"><b>${esc(X.price)}</b><i>do obiadu</i></div></div>`;
 
   let left = `${blobs}<div class="ttl">pozostałe dania obiadowe</div>
     <div class="lead">${esc(M.lunch.intro)}</div>
