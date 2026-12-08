@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "08.12.26", items: ["wątróbka", "bitka"] },
+  brakSkladnika: { date: "08.12.26", items: ["wątróbka", "bitka", "panierowany", "schabowy"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -202,6 +202,20 @@ window.MENU = {
       pyszne: ["Bitka z karkówki w sosie pieczeniowym"],
       obiad: ["bitka"],
       szukaj: "bitk"
+    },
+    "panierowany": {
+      off:  ["panierowany *"],
+      kasa: ["Panierowany filet z kurczaka *"],
+      pyszne: ["Filet drobiowy panierowany"],
+      obiad: ["panierowany"],
+      szukaj: "panierow"
+    },
+    "schabowy": {
+      off:  ["schabowy *"],
+      kasa: ["Schabowy *"],
+      pyszne: ["Schabowy"],
+      obiad: ["schabowy"],
+      szukaj: "schab"
     },
     "wątróbka": {
       off:  ["wątróbka drobiowa"],
