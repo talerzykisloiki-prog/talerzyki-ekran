@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "07.12.26", items: ["kurczak grillowany"] },
+  brakSkladnika: { date: "08.12.26", items: ["wątróbka"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -31,7 +31,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "wątróbka z cebulką", price: "34,00", on: true },
+      { name: "wątróbka z cebulką", price: "34,00", on: false },
       { name: "potrawka z kurczaka z kolorową papryką i groszkiem", price: "35,00", on: true }
     ],
     mainVeg: [
@@ -193,6 +193,12 @@ window.MENU = {
                "Gemüse na talerzu z kurczakiem", "Wrap grill kurczak"],
       obiad: ["filet-grill", "kurczak-klasyk", "fit-gyros", "fx-klasyk", "fx-gyros", "fx-nal-kurczak", "fx-zielony-kurczak", "fx-bezowy-kurczak", "fx-wrap-kurczak", "fx-ciepla-kurczak"],
       szukaj: "grill"
+    },
+    "wątróbka": {
+      off:  ["wątróbka drobiowa"],
+      kasa: ["Wątróbka", "Wątróbka z jabłkiem"],   // "Wątróbka" = Dodatki do BIG MIXA
+      pyszne: ["Wątróbka z cebulką", "Wątróbka drobiowa z jabłkiem"],
+      szukaj: "wątrób"
     }
   },
 
