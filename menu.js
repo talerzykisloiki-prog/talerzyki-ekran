@@ -213,7 +213,7 @@ window.MENU = {
     "schabowy": {
       off:  ["schabowy *"],
       kasa: ["Schabowy *"],
-      pyszne: ["Schabowy"],
+      pyszne: ["Schabowy panierowany"],
       obiad: ["schabowy"],
       szukaj: "schab"
     },
