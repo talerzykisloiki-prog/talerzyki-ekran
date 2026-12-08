@@ -72,25 +72,27 @@ window.MENU = {
   // ---------- DODATKI I SURÓWKI ----------
   extras: {
     banner: "dodatki do dań obiadowych już w cenie, wybierz takie jakie lubisz!",
-    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true },   // płatny dodatek, tylko EKRAN (02.12.2026)
+    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true, promo: "08.12.26" },   // płatny dodatek, tylko EKRAN (02.12.2026)
+    // STANDARD (decyzja 08.12.2026): std:true = włączone domyślnie. Każdego ranka on = std,
+    // potem zmiany z dyktowania (tylko na ten dzień). pyszne = nazwa opcji na Pyszne, gdy jest inna.
     sides: [
-      { name: "ziemniaki tłuczone", on: false },
-      { name: "ziemniaczki z koperkiem", on: true },
+      { name: "ziemniaki tłuczone", on: false, pyszne: "puree" },
+      { name: "ziemniaczki z koperkiem", on: true, std: true },
       { name: "kopytka", on: false },                            // dodane 03.12.2026
-      { name: "ryż biały", on: true },
-      { name: "kasza bulgur", on: true },
-      { name: "kasza gryczana niepalona", on: true },
-      { name: "kasza kus kus", on: false },
+      { name: "ryż biały", on: true, std: true },
+      { name: "kasza bulgur", on: true, std: true },
+      { name: "kasza gryczana niepalona", on: true, std: true, pyszne: "kasza gryczana nieprażona" },
+      { name: "kasza kus kus", on: false, pyszne: "kasza kuskus" },
       { name: "kasza perłowa", on: false }
     ],
     salads: [
-      { name: "buraczki z cebulką", on: true },
-      { name: "mizeria", on: true },
-      { name: "marchewka z jabłkiem i selerem", on: true },
-      { name: "kapusta kiszona", on: true },
-      { name: "ogórki kiszone", on: false },
-      { name: "sałatka ze świeżych warzyw i winegret", on: true },
-      { name: "biała kapusta z marchewką", on: true }
+      { name: "buraczki z cebulką", on: true, std: true },
+      { name: "mizeria", on: true, std: true },
+      { name: "marchewka z jabłkiem i selerem", on: true, std: true },
+      { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
+      { name: "ogórki kiszone", on: false, std: true },          // 08.12.26 dziś nie ma
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "biała kapusta z marchewką", on: true, std: true }
     ]
   },
 
