@@ -22,7 +22,9 @@ window.MENU = {
     theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "07.12.26",
-    soupsMeat: [],
+    soupsMeat: [
+      { name: "zupa warzywna z zieloną fasolką, groszkiem i brokułami na wywarze drobiowym", price: "16,00", on: true }
+    ],
     soupsVeg: [
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false }
     ],
