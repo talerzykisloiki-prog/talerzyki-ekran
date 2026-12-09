@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "09.12.26", items: [] },
+  brakSkladnika: { date: "09.12.26", items: ["sałatka winegret"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -93,7 +93,7 @@ window.MENU = {
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true }
     ]
   },
@@ -195,6 +195,13 @@ window.MENU = {
                "Gemüse na talerzu z kurczakiem", "Wrap grill kurczak"],
       obiad: ["filet-grill", "kurczak-klasyk", "fit-gyros", "fx-klasyk", "fx-gyros", "fx-nal-kurczak", "fx-zielony-kurczak", "fx-bezowy-kurczak", "fx-wrap-kurczak", "fx-ciepla-kurczak"],
       szukaj: "grill"
+    },
+    "sałatka winegret": {
+      off:  ["kurczak klasyk", "Fit Gyros", "Hallo halloumi", "ZIELONe"],
+      kasa: ["Sałatka kurczak", "Fit gyros", "Sałatka Hallo halloumi", "Naleśniki ze szpinakiem (2szt.) (+sałatka)"],
+      pyszne: ["Sałatka z kurczakiem", "Fit gyros z kurczakiem", "Hallo halloumi", "Naleśniki ze szpinakiem i kurczakiem", "Naleśniki ze szpinakiem i Fetą"],
+      obiad: ["kurczak-klasyk", "fit-gyros", "halloumi", "nal-zielone", "fx-klasyk", "fx-halloumi", "fx-gyros", "fx-nal-kurczak", "fx-nal-feta"],
+      szukaj: "winegret"
     },
     "bitka": {
       off:  ["bitka w sosie"],
