@@ -37,7 +37,7 @@ window.MENU = {
       { name: "pieczone udko z grillowanymi warzywami", price: "36,00 *", on: true }
     ],
     mainVeg: [
-      { name: "kotlety z czerwonej fasoli i suszonych pomidorów", price: "34,00", on: true },
+      { name: "kotlety z czerwonej fasoli i suszonych pomidorów", price: "34,00", on: false },
       { name: "sałatka z grillowanych warzyw na ciepło", price: "36,00", on: true, noSides: true }
     ],
     fish: [],
