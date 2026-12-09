@@ -23,10 +23,10 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "09.12.26",
     soupsMeat: [
-      { name: "zupa jarzynowa", price: "16,00", on: true }
+      { name: "zupa jarzynowa gotowana na kurczaku", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem z białych warzyw", price: "16,00", on: true }
+      { name: "krem z białych warzyw z grzankami", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
@@ -34,8 +34,7 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "wątróbka z cebulką", price: "34,00", on: false },
-      { name: "udko z grillowanymi warzywami", price: "36,00", on: true },
-      { name: "sałatka z grillowanych warzyw z kurczakiem na ciepło", price: "40,00", on: true, noSides: true }
+      { name: "pieczone udko z grillowanymi warzywami", price: "36,00 *", on: true }
     ],
     mainVeg: [
       { name: "kotlety z czerwonej fasoli i suszonych pomidorów", price: "34,00", on: true },
