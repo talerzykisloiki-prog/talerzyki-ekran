@@ -26,7 +26,7 @@ window.MENU = {
       { name: "zupa jarzynowa na wywarze drobiowym", price: "16,00", on: false }
     ],
     soupsVeg: [
-      { name: "krem z białych warzyw z grzankami", price: "16,00", on: true }
+      { name: "krem z białych warzyw z grzankami", price: "16,00", on: false }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
