@@ -10,23 +10,23 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Wtorek", date: "08.12.26" },
+  date: { day: "Środa", date: "09.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "08.12.26", items: ["wątróbka", "bitka", "panierowany", "schabowy"] },
+  brakSkladnika: { date: "09.12.26", items: [] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
     // temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy date == date.date
     theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
-    soupSeasonTop: "07.12.26",
+    soupSeasonTop: "09.12.26",
     soupsMeat: [
-      { name: "zupa warzywna z zieloną fasolką, groszkiem i brokułami na wywarze drobiowym", price: "16,00", on: true }
+      { name: "zupa jarzynowa", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false }
+      { name: "krem z białych warzyw", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
@@ -34,10 +34,11 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "wątróbka z cebulką", price: "34,00", on: false },
-      { name: "potrawka z kurczaka z kolorową papryką i groszkiem", price: "35,00", on: true }
+      { name: "udko z grillowanymi warzywami", price: "36,00", on: true },
+      { name: "sałatka z grillowanych warzyw z kurczakiem na ciepło", price: "40,00", on: true, noSides: true }
     ],
     mainVeg: [
-      { name: "kotlety ziemniaczane z sosem paprykowym i zielonym groszkiem", price: "34,00", on: false },
+      { name: "kotlety z czerwonej fasoli i suszonych pomidorów", price: "34,00", on: true },
       { name: "sałatka z grillowanych warzyw na ciepło", price: "36,00", on: true, noSides: true }
     ],
     fish: [],
@@ -54,12 +55,12 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
@@ -89,11 +90,11 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: false, std: true },
+      { name: "mizeria", on: true, std: true },
       { name: "marchewka z jabłkiem i selerem", on: true, std: true },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
-      { name: "ogórki kiszone", on: false, std: true },          // 08.12.26 dziś nie ma
-      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "ogórki kiszone", on: true, std: true },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true }
     ]
   },
@@ -141,7 +142,7 @@ window.MENU = {
     { id: "pasta", col: "R", title: "makarony", mark: "**",
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
-      { name: "beżowy", price: "32,-/ *36,00", on: false, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
+      { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
       { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
