@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Środa", date: "09.12.26" },
+  date: { day: "Czwartek", date: "10.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -18,27 +18,27 @@ window.MENU = {
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
-    // temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy date == date.date
-    theme: { date: "03.12.26", text: "czwartkowa podróż kulinarna: Austria" },
+    // TYLKO CZWARTEK: temat dnia (czwartkowa podróż kulinarna) - widać tylko, gdy theme.date == date.date.
+    // country + flag => zielona plakietka z flagą na obrazku specjałów i menu dla firm (flag: gb, it, fr, de, at, es, gr, in, cn, jp, pl, hu, mx).
+    // Bez country: tylko żółty napis `text`. W inne dni ustaw inną datę (albo zostaw starą) - plakietka znika sama.
+    theme: { date: "10.12.26", text: "czwartkowa podróż kulinarna: Śląsk", country: "Śląsk", flag: "sl" },
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
-    soupSeasonTop: "09.12.26",
+    soupSeasonTop: "10.12.26",
     soupsMeat: [
-      { name: "zupa jarzynowa na wywarze drobiowym", price: "16,00", on: false }
+      { name: "żur śląski z białą kiełbasą, na wołowinie i wędzonych żeberkach, z jajkiem", price: "20,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem z białych warzyw z grzankami", price: "16,00", on: false }
+      { name: "krem porowy", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "wątróbka z cebulką", price: "34,00", on: false },
-      { name: "pieczone udko z grillowanymi warzywami", price: "36,00 *", on: true }
+      { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: true, noSides: true }
     ],
     mainVeg: [
-      { name: "kotlety z czerwonej fasoli i suszonych pomidorów", price: "34,00", on: false },
-      { name: "sałatka z grillowanych warzyw na ciepło", price: "36,00", on: true, noSides: true }
+      { name: "kotlety z ciecierzycy, jajka i cukinii", price: "34,00", on: true }
     ],
     fish: [],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
@@ -55,16 +55,16 @@ window.MENU = {
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
-      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
+      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
-      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
+      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true, tylkoEkran: "10.12.26" },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
-      { name: "wątróbka drobiowa",           price: "33,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
+      { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: true },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: false },
+      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
       { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // opis na www i EKRANIE (od 03.12.26)
@@ -93,8 +93,9 @@ window.MENU = {
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
-      { name: "biała kapusta z marchewką", on: true, std: true }
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "biała kapusta z marchewką", on: true, std: true },
+      { name: "surówka z czerwonej kapusty", on: true, std: false, pyszne: "czerwona kapusta" }
     ]
   },
 
@@ -125,8 +126,8 @@ window.MENU = {
     ]},
     { id: "cakes", col: "L", title: "ciasta", ask: true, items: [   // ask: desery ZAWSZE pytamy rano
       { name: "mus chałwowy", price: "16,-", on: false },
-      { name: "sernik z musem piernikowym", price: "18,-", on: false },
-      { name: "sernik bezglutenowy", price: "18,-", on: true,
+      { name: "sernik z musem piernikowym", price: "18,-", on: true },
+      { name: "sernik bezglutenowy", price: "18,-", on: false,
         desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
       { name: "mus truskawkowy z panna cottą", price: "12,-", on: true, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
       { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
@@ -145,9 +146,9 @@ window.MENU = {
       { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
-      { name: "ruskie", price: "32,-", on: false,
+      { name: "ruskie", price: "32,-", on: true,
         desc: "7 szt. pierogów naszego wyrobu z farszem ziemniaczano-serowym pół/pół, z okrasą z cebulki i łyżką kwaśnej śmietany." },
-      { name: "Z mięsem", price: "34,-", on: false,
+      { name: "Z mięsem", price: "34,-", on: true,
         desc: "7 szt. pierogów naszego wyrobu z farszem mięsnym (zapytaj obsługę), z okrasą z cebulki i łyżką kwaśnej śmietany." },
       { name: "SPECJALNE", price: "34,-/36,-", on: false, desc: "Zapytaj obsługę o specjalną ofertę dnia." },
       // --- z kasy (★ pierogi specjalne), opis do potwierdzenia ---
@@ -172,7 +173,7 @@ window.MENU = {
       { tag: "abonament obiadowy", big: "10 = 300 zł", title: "10 obiadów za 300 zł", text: "Tylko 30 zł za obiad. Zapytaj przy kasie.", img: "img/bitka.jpg", on: true },
       { tag: "mniejszy głód?", big: "½", title: "Połowa porcji 30% taniej", text: "Każde danie obiadowe także w połowie porcji.", color: "green", on: true },
       { tag: "słoiki", title: "Obiad w słoiku na wynos", text: "Domowe dania bez konserwantów. Podgrzej i gotowe.", img: "img/sloiki.jpg", on: true },
-      { tag: "na słodko", title: "Naleśniki i sernik bezglutenowy", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
+      { tag: "na słodko", title: "Naleśniki i sernik piernikowy", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
     ]
   },
 
