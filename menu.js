@@ -108,8 +108,8 @@ window.MENU = {
         desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
       { name: "Hallo halloumi", price: "34,-", on: true,
         desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny." },
-      { name: "Gemüse na talerzu", price: "34,-", on: false,
-        desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,-" }
+      { name: "Warzywa na gorąco", price: "34,-", on: true,
+        desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,- *" }
     ]},
     { id: "wraps", col: "L", title: "wrapy", items: [   // dodane 07.12.2026
       { name: "grill kurczak", price: "32,-", on: true, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
@@ -188,12 +188,12 @@ window.MENU = {
   skladniki: {
     "kurczak grillowany": {
       off:  ["filet drobiowy grill", "kurczak klasyk", "Fit Gyros", "grill kurczak"],
-      note: { "ZIELONY": "Dziś tylko z fetą.", "beżowy": "Dziś bez kurczaka.", "ZIELONe": "Dziś tylko z fetą.", "Gemüse na talerzu": "Dziś bez wersji z kurczakiem." },
-      kasa: ["Filet drobiowy grill", "Sałatka kurczak", "Fit gyros", "Makaron w sosie grzybowym z Kurczakiem", "Gemüse na talerzu z kurczakiem",
+      note: { "ZIELONY": "Dziś tylko z fetą.", "beżowy": "Dziś bez kurczaka.", "ZIELONe": "Dziś tylko z fetą.", "Warzywa na gorąco": "Dziś bez wersji z kurczakiem." },
+      kasa: ["Filet drobiowy grill", "Sałatka kurczak", "Fit gyros", "Makaron w sosie grzybowym z Kurczakiem", "Warzywa na gorąco z kurczakiem *",
              "Filet grill z sosem grzybowym", "Filet grill ze szpinakiem", "Wrap grill kurczak"],
       pyszne: ["Filet drobiowy grillowany z sosem grzybowym", "Filet drobiowy grillowany ze szpinakiem", "Sałatka z kurczakiem", "Fit gyros z kurczakiem",
                "Makaron ze szpinakiem i kurczakiem", "Makaron w sosie grzybowym i grillowanym kurczakiem", "Naleśniki ze szpinakiem i kurczakiem",
-               "Gemüse na talerzu z kurczakiem", "Wrap grill kurczak"],
+               "Warzywa na gorąco z kurczakiem", "Wrap grill kurczak"],
       obiad: ["filet-grill", "kurczak-klasyk", "fit-gyros", "fx-klasyk", "fx-gyros", "fx-nal-kurczak", "fx-zielony-kurczak", "fx-bezowy-kurczak", "fx-wrap-kurczak", "fx-ciepla-kurczak"],
       szukaj: "grill"
     },
