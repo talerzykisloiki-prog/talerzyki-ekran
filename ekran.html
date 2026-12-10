@@ -43,10 +43,6 @@
   .ex li{background:#fff;border-radius:24px;padding:3px 11px;font-size:calc(15.5px * var(--s));font-weight:600;line-height:1.3;white-space:nowrap}
 
   .ex .box.a{grid-column:1;grid-row:2;align-self:stretch} .ex .box.b{grid-column:2;grid-row:2/span 2}
-  /* płatny dodatek: pod dodatkami, obok dłuższej ramki surówek (oszczędza wysokość na większe czcionki) */
-  .ex .plus{grid-column:1;grid-row:3;justify-self:stretch;align-self:end;text-align:center;margin-top:9px;background:#fff;border-radius:24px;padding:5px 10px;font-size:calc(15.5px * var(--s));font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.25}
-  .ex .plus b{margin-left:8px;color:var(--name)}
-
   /* bardzo dużo dań: ciaśniejsze odstępy i równe ramki, żeby czcionka mogła zostać możliwie duża */
   .menu.many .dishes{row-gap:calc(9px + var(--gy))}
   .menu.many .dishes .dish{padding-top:calc(4px + var(--gx));padding-bottom:calc(5px + var(--gx))}
@@ -56,28 +52,22 @@
   .menu.many .ex ul{gap:4px}
   .menu.many .ex li{padding:1px 9px}
   .menu.many .ex .box.a{grid-row:2} .menu.many .ex .box.b{grid-row:2}
-  .menu.many .ex .plus{grid-column:1/-1;justify-self:center;padding:2px 22px;margin-top:8px}
 
-  /* wyróżniony płatny dodatek (08.12.2026): pas przez całą szerokość, tylko w dniu extras.ekranExtra.promo */
-  .ex .promo{grid-column:1/-1;grid-row:3;position:relative;display:flex;align-items:center;justify-content:flex-end;height:104px;margin-top:12px;
-             border-radius:20px;overflow:hidden;background:#17120d;color:#fff;box-shadow:0 12px 26px rgba(60,36,10,.38)}
-  .promo .pic{position:absolute;left:0;top:0;bottom:0;width:52%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
-  .promo .pic img{width:100%;height:100%;object-fit:cover;display:block;animation:slow 11s ease-in-out infinite alternate}
-  .promo .frame{position:absolute;inset:6px;border:1.5px solid rgba(232,190,110,.75);border-radius:15px;pointer-events:none}
-  .promo .tx{position:relative;text-align:center;text-transform:uppercase;white-space:nowrap;line-height:1.15}
-  .promo .tx small{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.42em;color:#e8be6e;margin-bottom:5px}
-  .promo .tx small:before,.promo .tx small:after{content:"";width:34px;height:1.5px;background:#e8be6e}
-  .promo .tx strong{display:block;font-size:28px;font-weight:700;letter-spacing:.09em;color:#fff8ec}
-  .promo .price{position:relative;margin:0 30px 0 26px;padding-left:24px;border-left:1.5px solid rgba(232,190,110,.6);text-align:center;white-space:nowrap}
-  .promo .price b{display:block;font-family:"Montserrat","Quicksand",sans-serif;font-size:42px;font-weight:800;letter-spacing:.01em;line-height:1;background:linear-gradient(100deg,#d9a448 30%,#fff2c4 48%,#d9a448 66%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3.4s linear infinite}
-  .promo .price i{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#cdbb99;margin-top:4px}
-  .promo .steam{position:absolute;bottom:8px;width:46px;height:86px;fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;filter:blur(5px);opacity:0;animation:steam 4.2s ease-in-out infinite;pointer-events:none}
+  /* płatny dodatek (10.12.2026): dodatki i surówki pionowo, grillowane warzywa dużym zdjęciem po prawej; przy on:false układ jak wyżej */
+  .menu .ex.gw-on,.menu.many .ex.gw-on{grid-template-columns:auto auto minmax(270px,1fr);column-gap:12px}
+  .menu .ex.gw-on .box.a{grid-column:1;grid-row:2}
+  .menu .ex.gw-on .box.b{grid-column:2;grid-row:2}
+  .ex.gw-on ul{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}
+  .ex.gw-on li{padding:1px 12px}
+  .gw{grid-column:3;grid-row:2;position:relative;min-height:200px;border-radius:18px;overflow:hidden;background:#17120d;color:#fff8ec;box-shadow:0 12px 26px rgba(60,36,10,.38)}
+  .gw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slow 11s ease-in-out infinite alternate}
+  .gw .shade{position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(15,10,5,.8) 55%,rgba(15,10,5,.95))}
+  .gw .frame{position:absolute;inset:6px;border:1.5px solid rgba(232,190,110,.8);border-radius:13px}
+  .gw .cap{position:absolute;left:10px;right:10px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-transform:uppercase;white-space:nowrap}
+  .gw .cap small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#e8be6e}
+  .gw .cap strong{font-size:24px;font-weight:700;letter-spacing:.05em;line-height:1.15}
+  .gw .cap b{font-family:"Montserrat",sans-serif;font-size:40px;line-height:1;color:#f3cd7a}
   @keyframes slow{from{transform:scale(1.03)}to{transform:scale(1.18) translate(3%,-2%)}}
-  @keyframes gold{from{background-position:100% 0}to{background-position:-50% 0}}
-  @keyframes steam{0%{opacity:0;transform:translateY(22px)}45%{opacity:.4}100%{opacity:0;transform:translateY(-22px)}}
-  .ex.promo-on .box.b,.menu.many .ex.promo-on .box.b{grid-row:2}
-  .ex.promo-on,.menu.many .ex.promo-on{grid-template-columns:.76fr 1.24fr}
-  .ex.promo-on li{padding:1px 9px} .ex.promo-on ul{gap:4px} .ex.promo-on .box{padding-top:5px;padding-bottom:8px}
 
   /* ---------- przejście: organiczna fala zamiast prostej krawędzi ---------- */
   .panel{position:absolute;top:0;right:0;bottom:0;width:var(--panelW);background:var(--frame);color:var(--cream)}
@@ -122,7 +112,7 @@
   .card .more{font-weight:700;color:var(--frame)}
   .card.yellow{background:var(--yellow)} .card.green{background:var(--green)}
 
-  @media (prefers-reduced-motion:reduce){.track,.card .ph img,.wave .ghost,.phead b,.promo *{animation:none}}
+  @media (prefers-reduced-motion:reduce){.track,.card .ph img,.wave .ghost,.phead b,.gw img{animation:none}}
 </style>
 </head>
 <body>
@@ -146,18 +136,15 @@
   // w jednym wierszu dania o podobnej długości (krótkie u góry, długie na dole), żeby w kafelkach nie było pustych miejsc (03.12.2026)
   const len = it => (it.name + (it.ekran || it.desc || '')).length;
   const paired = a => [...a].sort((x,y) => len(x) - len(y));
-  // płatny dodatek: w dniu `promo` duży pas z ruchem, w inne dni zwykła biała pigułka
-  const steam = (x,d) => `<svg class="steam" style="left:${x}%;animation-delay:${d}s" viewBox="0 0 46 86"><path d="M22 80C6 64 42 52 24 36C12 24 32 18 26 6"/></svg>`;
-  const now = new Date(), p2 = n => String(n).padStart(2,'0'), today = `${p2(now.getDate())}.${p2(now.getMonth()+1)}.${p2(now.getFullYear()%100)}`;
-  const X = M.extras.ekranExtra, xOn = X && X.on !== false, promo = xOn && X.promo === today;
-  const extra = !xOn ? '' : !promo ? `<div class="plus">${esc(X.name)} <b>${esc(X.price)}</b></div>`
-    : `<div class="promo"><div class="pic"><img src="img/warzywa.jpg" alt=""></div>${steam(8,0)}${steam(19,1.4)}${steam(30,2.8)}<span class="frame"></span>
-       <div class="tx"><small>prosto z grilla</small><strong>${esc(X.name)}</strong></div><div class="price"><b>${esc(X.price)}</b><i>do obiadu</i></div></div>`;
+  // płatny dodatek (extras.ekranExtra): duży kafelek ze zdjęciem obok list; on:false = nie ma kafelka
+  const X = M.extras.ekranExtra, xOn = X && X.on !== false;
+  const extra = !xOn ? '' : `<div class="gw"><img src="img/warzywa-smazone.jpg" alt=""><div class="shade"></div><span class="frame"></span>
+      <div class="cap"><small>dobierz do obiadu</small><strong>${esc(X.name).replace(' ','<br>')}</strong><b>+${esc(X.price)}</b></div></div>`;
 
   let left = `${blobs}<div class="ttl">pozostałe dania obiadowe</div>
     <div class="lead">${esc(M.lunch.intro)}</div>
     <div class="dishes">${paired(on(M.lunch.items)).map(dish).join('')}</div>
-    <div class="ex${promo?' promo-on':''}"><div class="eb">${esc(M.extras.banner)}</div>
+    <div class="ex${xOn?' gw-on':''}"><div class="eb">${esc(M.extras.banner)}</div>
       <div class="box a"><div class="h-md">dodatki:</div><ul>${li(M.extras.sides)}</ul></div>
       <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div>${extra}</div>`;
 
@@ -192,7 +179,7 @@
     const set = (k,v) => m.style.setProperty(k,v);
     const end = () => ex.offsetTop + ex.offsetHeight;
     const wide = () => [...m.querySelectorAll('.ex li')].some(li => li.offsetWidth > li.parentNode.clientWidth)
-                    || [...m.querySelectorAll('.dish,.box,.plus,.promo .tx')].some(d => d.scrollWidth > d.clientWidth + 1);
+                    || [...m.querySelectorAll('.dish,.box,.gw .cap')].some(d => d.scrollWidth > d.clientWidth + 1);
     const best = many => { m.classList.toggle('many', many); set('--gx','0px'); set('--gy','0px');
       let k = 1.7;
       for (; k > .7; k -= .01){ set('--s', k.toFixed(2)); if (end() <= BOTTOM && !wide()) break; }
