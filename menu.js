@@ -34,7 +34,9 @@ window.MENU = {
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
-    mainMeat: [],
+    mainMeat: [
+      { name: "żołądki gęsie w sosie koperkowym", price: "38,00", on: true }
+    ],
     mainVeg: [
       { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true }
     ],
