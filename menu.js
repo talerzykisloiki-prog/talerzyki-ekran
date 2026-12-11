@@ -25,7 +25,8 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "10.12.26",
     soupsMeat: [
-      { name: "barszcz ukraiński", price: "16,00", on: true }
+      { name: "barszcz ukraiński", price: "16,00", on: true },
+      { name: "żur śląski z białą kiełbasą, na wołowinie i wędzonych żeberkach, z jajkiem", price: "20,00", on: true }
     ],
     soupsVeg: [
       { name: "krem z selera i zielonego groszku", price: "16,00", on: true }
@@ -35,10 +36,14 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "żołądki gęsie w sosie koperkowym", price: "38,00 *", on: true }
+      { name: "żołądki gęsie w sosie koperkowym", price: "38,00 *", on: true },
+      { name: "gulasz z plackami ziemniaczanymi", price: "39,00 *", on: true, noSides: true },
+      { name: "żeberka BBQ", price: "42,00 **", on: true }
     ],
     mainVeg: [
-      { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true }
+      { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true },
+      { name: "naleśniki z farszem warzywnym", price: "28,00", on: true, noSides: true },
+      { name: "placki ziemniaczane ze śmietaną", price: "24,00", on: true, noSides: true }
     ],
     fish: [
       { name: "miruna pieczona w sosie bazyliowym", price: "40,00 **", on: true },
