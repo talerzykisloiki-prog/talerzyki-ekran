@@ -10,11 +10,11 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Czwartek", date: "10.12.26" },
+  date: { day: "Piątek", date: "11.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "10.12.26", items: ["bitka"] },
+  brakSkladnika: { date: "11.12.26", items: [] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -25,22 +25,23 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "10.12.26",
     soupsMeat: [
-      { name: "żur śląski z białą kiełbasą, na wołowinie i wędzonych żeberkach, z jajkiem", price: "20,00", on: true }
+      { name: "barszcz ukraiński", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem porowy", price: "16,00", on: true }
+      { name: "krem z selera i zielonego groszku", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
-    mainMeat: [
-      { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: true, noSides: true }
-    ],
+    mainMeat: [],
     mainVeg: [
-      { name: "kotlety z ciecierzycy, jajka i cukinii", price: "34,00", on: true }
+      { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true }
     ],
-    fish: [],
+    fish: [
+      { name: "miruna pieczona w sosie bazyliowym", price: "40,00 **", on: true },
+      { name: "paluszki rybne", price: "37,00 **", on: true }
+    ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
     sweet: [],
@@ -54,7 +55,7 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
@@ -95,7 +96,7 @@ window.MENU = {
       { name: "ogórki kiszone", on: true, std: true },
       { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
-      { name: "surówka z czerwonej kapusty", on: true, std: false, pyszne: "czerwona kapusta" }
+      { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
   },
 
@@ -126,10 +127,11 @@ window.MENU = {
     ]},
     { id: "cakes", col: "L", title: "ciasta", ask: true, items: [   // ask: desery ZAWSZE pytamy rano
       { name: "mus chałwowy", price: "16,-", on: false },
-      { name: "sernik z musem piernikowym", price: "18,-", on: true },
+      { name: "sernik z musem piernikowym", price: "18,-", on: false },
       { name: "sernik bezglutenowy", price: "18,-", on: false,
         desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
-      { name: "mus truskawkowy z panna cottą", price: "12,-", on: true, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
+      { name: "mus truskawkowy z panna cottą", price: "12,-", on: false, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
+      { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: true },
       { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
@@ -173,7 +175,7 @@ window.MENU = {
       { tag: "abonament obiadowy", big: "10 = 300 zł", title: "10 obiadów za 300 zł", text: "Tylko 30 zł za obiad. Zapytaj przy kasie.", img: "img/bitka.jpg", on: true },
       { tag: "mniejszy głód?", big: "½", title: "Połowa porcji 30% taniej", text: "Każde danie obiadowe także w połowie porcji.", color: "green", on: true },
       { tag: "słoiki", title: "Obiad w słoiku na wynos", text: "Domowe dania bez konserwantów. Podgrzej i gotowe.", img: "img/sloiki.jpg", on: true },
-      { tag: "na słodko", title: "Naleśniki i sernik piernikowy", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
+      { tag: "na słodko", title: "Naleśniki na słodko", text: "Deser do obiadu albo do kawy.", img: "img/nalesniki.jpg", on: true }
     ]
   },
 
