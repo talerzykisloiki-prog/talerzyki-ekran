@@ -68,7 +68,8 @@ window.MENU = {
       { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
       { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
-        ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki" }   // opis na www i EKRANIE (od 03.12.26)
+        ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki",   // opis na www i EKRANIE (od 03.12.26)
+        ekranDopisek: "Danie dla 2 osób" }   // za ceną, tylko EKRAN (11.12.26)
     ]
   },
 

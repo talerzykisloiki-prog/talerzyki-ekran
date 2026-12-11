@@ -126,7 +126,7 @@
   const hl = t => `<span class="hl">${esc(t)}</span>`;
 
   // ----- lewa część -----
-  const dish = it => `<div class="dish"><div class="nm">${esc(it.name)}&nbsp;<span class="pr" style="white-space:nowrap">${esc(it.price)}</span></div>${(it.ekran||it.desc)?`<div class="ds">${esc(it.ekran||it.desc)}</div>`:''}</div>`;
+  const dish = it => `<div class="dish"><div class="nm">${esc(it.name)}&nbsp;<span class="pr" style="white-space:nowrap">${esc(it.price)}</span>${it.ekranDopisek?` <span style="white-space:nowrap;color:#1c5b3d;text-transform:none;font-size:.85em">${esc(it.ekranDopisek)}</span>`:''}</div>${(it.ekran||it.desc)?`<div class="ds">${esc(it.ekran||it.desc)}</div>`:''}</div>`;
   const li = (a,isNew) => on(a).map(x=>`<li>${esc(x.name)}</li>`).join('');
   const blobs = `
     <svg class="blob" style="left:-70px;top:-60px;width:300px" viewBox="0 0 200 200"><path fill="#98f495" opacity=".48" d="M47 -10C88 -14 140 8 150 50C160 92 120 105 90 130C60 155 20 150 0 120C-20 90 6 -6 47 -10Z"/></svg>
