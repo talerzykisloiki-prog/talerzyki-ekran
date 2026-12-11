@@ -37,17 +37,18 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "żołądki gęsie w sosie koperkowym", price: "38,00 *", on: true },
-      { name: "gulasz z plackami ziemniaczanymi", price: "39,00 *", on: true, noSides: true },
-      { name: "żeberka BBQ", price: "42,00 **", on: true }
+      { name: "gulasz węgierski z plackami ziemniaczanymi", price: "39,00 *", on: true, noSides: true },
+      { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: true, noSides: true }
     ],
     mainVeg: [
       { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true },
       { name: "naleśniki z farszem warzywnym", price: "28,00", on: true, noSides: true },
-      { name: "placki ziemniaczane ze śmietaną", price: "24,00", on: true, noSides: true }
+      { name: "placki ziemniaczane ze śmietaną", price: "32,00", on: true, noSides: true }
     ],
     fish: [
       { name: "miruna pieczona w sosie bazyliowym", price: "40,00 **", on: true },
-      { name: "paluszki rybne", price: "37,00 **", on: true }
+      { name: "paluszki rybne z miruny naszego wyrobu", price: "37,00 *", on: true },
+      { name: "paluszki rybne z miruny, porcja dla dzieci", price: "26,00", on: true }
     ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
