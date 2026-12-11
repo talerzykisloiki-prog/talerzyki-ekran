@@ -35,7 +35,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "żołądki gęsie w sosie koperkowym", price: "38,00", on: true }
+      { name: "żołądki gęsie w sosie koperkowym", price: "38,00 *", on: true }
     ],
     mainVeg: [
       { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true }
