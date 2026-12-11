@@ -37,8 +37,8 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "żołądki gęsie w sosie koperkowym", price: "38,00 *", on: true },
-      { name: "gulasz węgierski z plackami ziemniaczanymi", price: "39,00 *", on: true, noSides: true },
-      { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: true, noSides: true }
+      { name: "gulasz węgierski z plackami ziemniaczanymi", price: "39,00 *", on: false, noSides: true },
+      { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: false, noSides: true }
     ],
     mainVeg: [
       { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true },
@@ -73,7 +73,7 @@ window.MENU = {
       { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: true },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
+      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: false },
       { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki",   // opis na www i EKRANIE (od 03.12.26)
