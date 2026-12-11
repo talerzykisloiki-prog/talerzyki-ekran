@@ -99,11 +99,11 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: true, std: true },
+      { name: "mizeria", on: false, std: true },
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
