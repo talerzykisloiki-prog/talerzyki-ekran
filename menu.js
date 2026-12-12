@@ -10,11 +10,11 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Piątek", date: "11.12.26" },
+  date: { day: "Sobota", date: "12.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "11.12.26", items: [] },
+  brakSkladnika: { date: "12.12.26", items: [] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -26,7 +26,7 @@ window.MENU = {
     soupSeasonTop: "10.12.26",
     soupsMeat: [
       { name: "barszcz ukraiński", price: "16,00", on: true },
-      { name: "żur śląski z białą kiełbasą, na wołowinie i wędzonych żeberkach, z jajkiem", price: "20,00", on: true }
+      { name: "żur śląski z białą kiełbasą, na wołowinie i wędzonych żeberkach, z jajkiem", price: "20,00", on: false }
     ],
     soupsVeg: [
       { name: "krem z selera i zielonego groszku", price: "16,00", on: true }
@@ -99,11 +99,11 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: false, std: true },
+      { name: "mizeria", on: true, std: true },
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
@@ -142,6 +142,8 @@ window.MENU = {
       { name: "mus truskawkowy z panna cottą", price: "12,-", on: false, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
       { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: true },
       { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
+      { name: "makowiec japoński", price: "14,-", on: true },
+      { name: "sernik z polewą czekoladową", price: "16,-", on: true },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
       { name: "tiramisu", price: "10,-", on: false, catalogOnly: true, desc: "" },
@@ -154,7 +156,7 @@ window.MENU = {
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
       { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: false, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "Spaghetti bolognese", price: "30,-", on: true, desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
