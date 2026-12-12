@@ -41,7 +41,8 @@ window.MENU = {
       { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: false, noSides: true }
     ],
     mainVeg: [
-      { name: "kotlety z soczewicy, pora i prażonego słonecznika", price: "34,00", on: true },
+      { name: "kotlety z ciecierzycy, jajka i cukinii", price: "34,00", on: true },
+      { name: "wrap z falafelem naszego wyrobu", price: "34,00", on: true, noSides: true },
       { name: "naleśniki z farszem warzywnym", price: "28,00", on: true, noSides: true },
       { name: "placki ziemniaczane ze śmietaną", price: "32,00", on: true, noSides: true }
     ],
