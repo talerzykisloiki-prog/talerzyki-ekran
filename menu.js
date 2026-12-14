@@ -10,11 +10,11 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Sobota", date: "12.12.26" },
+  date: { day: "Poniedziałek", date: "14.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "12.12.26", items: [] },
+  brakSkladnika: { date: "14.12.26", items: [] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -25,32 +25,22 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "10.12.26",
     soupsMeat: [
-      { name: "barszcz ukraiński", price: "16,00", on: true },
-      { name: "żur śląski z białą kiełbasą, na wołowinie i wędzonych żeberkach, z jajkiem", price: "20,00", on: false }
+      { name: "pieczarkowa", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem z selera i zielonego groszku", price: "16,00", on: true }
+      { name: "krem z gruszki i pietruszki", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "żołądki gęsie w sosie koperkowym", price: "38,00 *", on: true },
-      { name: "gulasz węgierski z plackami ziemniaczanymi", price: "39,00 *", on: false, noSides: true },
-      { name: "żeberka w miodowej marynacie z kluskami śląskimi i modrą zasmażaną kapustą z boczkiem", price: "42,00 **", on: false, noSides: true }
+      { name: "krewetki aglio olio na czarnym makaronie tagliatelle", price: "46,00 **", on: true, noSides: true, kasaBezWyboru: true }
     ],
     mainVeg: [
-      { name: "kotlety z ciecierzycy, jajka i cukinii", price: "34,00", on: true },
-      { name: "wrap z falafelem naszego wyrobu", price: "34,00", on: true, noSides: true },
-      { name: "naleśniki z farszem warzywnym", price: "28,00", on: true, noSides: true },
-      { name: "placki ziemniaczane ze śmietaną", price: "32,00", on: true, noSides: true }
+      { name: "zapiekanka ziemniaczana z warzywami, edamame i serem", price: "34,00", on: true, noSides: true, kasaBezWyboru: true }
     ],
-    fish: [
-      { name: "miruna pieczona w sosie bazyliowym", price: "40,00 **", on: true },
-      { name: "paluszki rybne z miruny naszego wyrobu", price: "37,00 *", on: true },
-      { name: "paluszki rybne z miruny, porcja dla dzieci", price: "26,00", on: true }
-    ],
+    fish: [],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
     sweet: [],
@@ -64,8 +54,8 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
-      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
+      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
@@ -162,7 +152,7 @@ window.MENU = {
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
         desc: "7 szt. pierogów naszego wyrobu z farszem ziemniaczano-serowym pół/pół, z okrasą z cebulki i łyżką kwaśnej śmietany." },
-      { name: "Z mięsem", price: "34,-", on: true,
+      { name: "Z mięsem", price: "34,-", on: false,
         desc: "7 szt. pierogów naszego wyrobu z farszem mięsnym (zapytaj obsługę), z okrasą z cebulki i łyżką kwaśnej śmietany." },
       { name: "SPECJALNE", price: "34,-/36,-", on: false, desc: "Zapytaj obsługę o specjalną ofertę dnia." },
       // --- z kasy (★ pierogi specjalne), opis do potwierdzenia ---
