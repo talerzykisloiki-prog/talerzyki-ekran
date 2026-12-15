@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "15.12.26", items: [] },
+  brakSkladnika: { date: "15.12.26", items: ["wątróbka"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -37,7 +37,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: true },
+      { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: false },
       { name: "krewetki aglio olio na czarnym makaronie tagliatelle", price: "46,00 **", on: false, noSides: true, kasaBezWyboru: true }
     ],
     mainVeg: [
