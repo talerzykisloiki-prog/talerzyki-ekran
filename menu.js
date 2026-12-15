@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "15.12.26", items: ["wątróbka"] },
+  brakSkladnika: { date: "15.12.26", items: ["wątróbka", "bitka"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -79,7 +79,7 @@ window.MENU = {
   // ---------- DODATKI I SURÓWKI ----------
   extras: {
     banner: "dodatki do dań obiadowych już w cenie, wybierz takie jakie lubisz!",
-    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true },   // płatny dodatek, tylko EKRAN (02.12.2026)
+    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: false },   // płatny dodatek, tylko EKRAN (02.12.2026)
     // STANDARD (decyzja 08.12.2026): std:true = włączone domyślnie. Każdego ranka on = std,
     // potem zmiany z dyktowania (tylko na ten dzień). pyszne = nazwa opcji na Pyszne, gdy jest inna.
     sides: [
