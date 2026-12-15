@@ -84,7 +84,7 @@ window.MENU = {
     // potem zmiany z dyktowania (tylko na ten dzień). pyszne = nazwa opcji na Pyszne, gdy jest inna.
     sides: [
       { name: "ziemniaki tłuczone", on: false, pyszne: "puree" },
-      { name: "ziemniaczki z koperkiem", on: true, std: true },
+      { name: "ziemniaczki z koperkiem", on: false, std: true },
       { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true, std: true },
       { name: "kasza bulgur", on: true, std: true },
