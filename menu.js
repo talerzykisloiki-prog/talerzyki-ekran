@@ -10,11 +10,11 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Poniedziałek", date: "14.12.26" },
+  date: { day: "Wtorek", date: "15.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "14.12.26", items: [] },
+  brakSkladnika: { date: "15.12.26", items: [] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -23,21 +23,23 @@ window.MENU = {
     // Bez country: tylko żółty napis `text`. W inne dni ustaw inną datę (albo zostaw starą) - plakietka znika sama.
     theme: { date: "10.12.26", text: "czwartkowa podróż kulinarna: Śląsk", country: "Śląsk", flag: "sl" },
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
-    soupSeasonTop: "10.12.26",
+    soupSeasonTop: "15.12.26",
     soupsMeat: [
-      { name: "pieczarkowa", price: "16,00", on: true }
+      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem z gruszki i pietruszki", price: "16,00", on: true }
+      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: true },
       { name: "krewetki aglio olio na czarnym makaronie tagliatelle", price: "46,00 **", on: true, noSides: true, kasaBezWyboru: true }
     ],
     mainVeg: [
+      { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },
       { name: "zapiekanka ziemniaczana z warzywami, edamame i serem", price: "34,00", on: true, noSides: true, kasaBezWyboru: true }
     ],
     fish: [],
@@ -56,7 +58,7 @@ window.MENU = {
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
-      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
+      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
@@ -147,7 +149,7 @@ window.MENU = {
       foot: "** sałatka ze świeżych warzyw z sosem winegret + 5,00", items: [
       { name: "ZIELONY", price: "32,-", on: true, desc: "Makaron z sosem szpinakowym i grillowanym kurczakiem lub fetą." },
       { name: "beżowy", price: "32,-/ *36,00", on: true, desc: "Makaron z sosem śmietanowo-grzybowym, * opcja z grillowanym kurczakiem" },
-      { name: "Spaghetti bolognese", price: "30,-", on: false,desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
+      { name: "Spaghetti bolognese", price: "30,-", on: true,desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
       { name: "ruskie", price: "32,-", on: true,
