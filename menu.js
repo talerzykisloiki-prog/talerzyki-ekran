@@ -38,7 +38,7 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: true },
-      { name: "krewetki aglio olio na czarnym makaronie tagliatelle", price: "46,00 **", on: true, noSides: true, kasaBezWyboru: true }
+      { name: "krewetki aglio olio na czarnym makaronie tagliatelle", price: "46,00 **", on: false, noSides: true, kasaBezWyboru: true }
     ],
     mainVeg: [
       { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },
