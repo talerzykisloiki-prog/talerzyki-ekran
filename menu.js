@@ -25,10 +25,12 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "15.12.26",
     soupsMeat: [
-      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true }
+      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true },
+      { name: "pieczarkowa", price: "16,00", on: true, tylkoMenu: true }   // tylkoMenu: 15.12.26 tylko w menu (www/EKRAN/PNG), bez kasy, aplikacji i Pyszne
     ],
     soupsVeg: [
-      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true }
+      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true },
+      { name: "krem z gruszki i pietruszki", price: "16,00", on: true, tylkoMenu: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
@@ -58,7 +60,7 @@ window.MENU = {
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
-      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
+      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
@@ -133,8 +135,8 @@ window.MENU = {
       { name: "sernik bezglutenowy", price: "18,-", on: false,
         desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
       { name: "mus truskawkowy z panna cottą", price: "12,-", on: false, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
-      { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: true },
-      { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
+      { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: false },
+      { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
       { name: "makowiec japoński", price: "14,-", on: true },
       { name: "sernik z polewą czekoladową", price: "16,-", on: true },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
