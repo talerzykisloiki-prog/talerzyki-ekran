@@ -36,7 +36,7 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: true },
-      { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: true }
+      { name: "wątróbka z cebulką", price: "34,00", on: true }
     ],
     mainVeg: [
       { name: "placki z cukinii i ziemniaków", price: "34,00", on: true },
