@@ -77,7 +77,7 @@ window.MENU = {
   // ---------- DODATKI I SURÓWKI ----------
   extras: {
     banner: "dodatki do dań obiadowych już w cenie, wybierz takie jakie lubisz!",
-    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: false },   // płatny dodatek, tylko EKRAN (02.12.2026)
+    ekranExtra: { name: "grillowane warzywa", price: "5 zł", on: true },   // płatny dodatek, tylko EKRAN (02.12.2026)
     // STANDARD (decyzja 08.12.2026): std:true = włączone domyślnie. Każdego ranka on = std,
     // potem zmiany z dyktowania (tylko na ten dzień). pyszne = nazwa opcji na Pyszne, gdy jest inna.
     sides: [
