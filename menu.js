@@ -10,11 +10,11 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Wtorek", date: "15.12.26" },
+  date: { day: "Środa", date: "16.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "15.12.26", items: ["wątróbka", "bitka"] },
+  brakSkladnika: { date: "16.12.26", items: ["bitka"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -25,24 +25,22 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "15.12.26",
     soupsMeat: [
-      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true },
-      { name: "pieczarkowa", price: "16,00", on: true, tylkoMenu: true }   // tylkoMenu: 15.12.26 tylko w menu (www/EKRAN/PNG), bez kasy, aplikacji i Pyszne
+      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true }
     ],
     soupsVeg: [
-      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true },
-      { name: "krem z gruszki i pietruszki", price: "16,00", on: true, tylkoMenu: true }
+      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: false },
-      { name: "krewetki aglio olio na czarnym makaronie tagliatelle", price: "46,00 **", on: false, noSides: true, kasaBezWyboru: true }
+      { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: true },
+      { name: "wątróbka z cebulką i pieczarkami", price: "34,00", on: true }
     ],
     mainVeg: [
-      { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },
-      { name: "zapiekanka ziemniaczana z warzywami, edamame i serem", price: "34,00", on: true, noSides: true, kasaBezWyboru: true }
+      { name: "placki z cukinii i ziemniaków", price: "34,00", on: true },
+      { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: true, noSides: true, kasaBezWyboru: true }
     ],
     fish: [],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
@@ -58,7 +56,7 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
@@ -68,7 +66,7 @@ window.MENU = {
       { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
-      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: false },
+      { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
       { name: "roladka z karkówki",          price: "35,-", desc: "Soczysta karkówka wieprzowa zwinięta w roladkę, w aromatycznym sosie pieczeniowym", on: false },
       { name: "BIG MIX",                     price: "50,-", desc: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki", on: true,   // JEST zawsze, do odwołania (02.12.26) - nie pytać
         ekran: "Skomponuj swojego BIG MIXA z 3 mięs: 240 g mięsa, 240 g dodatków, 240 g surówki",   // opis na www i EKRANIE (od 03.12.26)
@@ -84,7 +82,7 @@ window.MENU = {
     // potem zmiany z dyktowania (tylko na ten dzień). pyszne = nazwa opcji na Pyszne, gdy jest inna.
     sides: [
       { name: "ziemniaki tłuczone", on: false, pyszne: "puree" },
-      { name: "ziemniaczki z koperkiem", on: false, std: true },
+      { name: "ziemniaczki z koperkiem", on: true, std: true },
       { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true, std: true },
       { name: "kasza bulgur", on: true, std: true },
