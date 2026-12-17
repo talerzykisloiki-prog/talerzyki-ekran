@@ -25,7 +25,7 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "15.12.26",
     soupsMeat: [
-      { name: "barszcz ukraiński na wywarze drobiowym", price: "16,00", on: true },
+      { name: "barszcz ukraiński na wywarze drobiowym", price: "16,00", on: false },
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true }
     ],
     soupsVeg: [
