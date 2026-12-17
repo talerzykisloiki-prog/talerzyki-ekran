@@ -26,7 +26,7 @@ window.MENU = {
     soupSeasonTop: "15.12.26",
     soupsMeat: [
       { name: "barszcz ukraiński na wywarze drobiowym", price: "16,00", on: false },
-      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true }
+      { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
       { name: "krem z selera i sera", price: "16,00", on: false },
@@ -38,7 +38,7 @@ window.MENU = {
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
       { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
-      { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: true },
+      { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: false },
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
