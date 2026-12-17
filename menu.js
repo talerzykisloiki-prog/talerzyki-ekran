@@ -62,7 +62,7 @@ window.MENU = {
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true, bezEkranu: "17.12.26" },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
@@ -99,7 +99,7 @@ window.MENU = {
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret", bezEkranu: "17.12.26" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
