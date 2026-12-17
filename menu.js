@@ -30,7 +30,7 @@ window.MENU = {
     ],
     soupsVeg: [
       { name: "krem z selera i sera", price: "16,00", on: true },
-      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true }
+      { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
     ],
     soupSeason: [
       { name: "rosół drobiowo-wołowy z lanymi kluseczkami i drobiowymi pulpecikami", price: "16,00", on: true }
