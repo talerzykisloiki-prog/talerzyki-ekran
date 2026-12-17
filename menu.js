@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Środa", date: "16.12.26" },
+  date: { day: "Czwartek", date: "17.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -25,9 +25,11 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "15.12.26",
     soupsMeat: [
+      { name: "barszcz ukraiński na wywarze drobiowym", price: "16,00", on: true },
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: true }
     ],
     soupsVeg: [
+      { name: "krem z selera i sera", price: "16,00", on: true },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: true }
     ],
     soupSeason: [
@@ -35,8 +37,9 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: true },
-      { name: "wątróbka z cebulką", price: "34,00", on: true }
+      { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
       { name: "placki z cukinii i ziemniaków", price: "34,00", on: true },
@@ -56,14 +59,14 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: false },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },
-      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
-      { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta smażona z cebulką", on: false },
+      { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
+      { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta, smażona z cebulką i pieczarkami", on: true },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
       { name: "lasagne",                     price: "32,-", desc: "", on: false, catalogOnly: true },
       { name: "gulasz węgierski",            price: "34,-", desc: "Z karkówki wieprzowej w sosie paprykowym", on: true },
@@ -92,7 +95,7 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: false, std: true },
+      { name: "mizeria", on: true, std: true },
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
@@ -136,7 +139,7 @@ window.MENU = {
       { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: false },
       { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
       { name: "makowiec japoński", price: "14,-", on: true },
-      { name: "sernik z polewą czekoladową", price: "16,-", on: true },
+      { name: "sernik z polewą czekoladową", price: "16,-", on: false },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
       { name: "tiramisu", price: "10,-", on: false, catalogOnly: true, desc: "" },
@@ -152,7 +155,7 @@ window.MENU = {
       { name: "Spaghetti bolognese", price: "30,-", on: true,desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
-      { name: "ruskie", price: "32,-", on: true,
+      { name: "ruskie", price: "32,-", on: false,
         desc: "7 szt. pierogów naszego wyrobu z farszem ziemniaczano-serowym pół/pół, z okrasą z cebulki i łyżką kwaśnej śmietany." },
       { name: "Z mięsem", price: "34,-", on: false,
         desc: "7 szt. pierogów naszego wyrobu z farszem mięsnym (zapytaj obsługę), z okrasą z cebulki i łyżką kwaśnej śmietany." },
