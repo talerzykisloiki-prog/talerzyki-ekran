@@ -51,7 +51,7 @@ window.MENU = {
       { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: false, noSides: true, kasaBezWyboru: true }
     ],
     fish: [
-      { name: "miruna parowana w sosie porowym", price: "39,00 **", on: true }
+      { name: "miruna parowana w sosie porowym", price: "42,00 **", on: true }
     ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
