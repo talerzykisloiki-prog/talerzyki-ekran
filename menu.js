@@ -39,6 +39,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "chili con carne z jagnięciny", price: "34,00", on: true },
       { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: true, noSides: true, kasaBezWyboru: true },
       { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: true },
       { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
@@ -107,7 +108,7 @@ window.MENU = {
       { name: "ogórki kiszone", on: true, std: true },
       { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
-      { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
+      { name: "surówka z czerwonej kapusty", on: true, std: false, pyszne: "czerwona kapusta" }
     ]
   },
 
