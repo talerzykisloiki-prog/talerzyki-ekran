@@ -39,6 +39,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw", price: "38,00", on: true, noSides: true, kasaBezWyboru: true },
       { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: true },
       { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: false },
