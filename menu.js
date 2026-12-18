@@ -14,7 +14,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "16.12.26", items: ["bitka"] },
+  brakSkladnika: { date: "18.12.26", items: ["szpinak"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -240,6 +240,15 @@ window.MENU = {
       pyszne: ["Schabowy panierowany"],
       obiad: ["schabowy"],
       szukaj: "schab"
+    },
+    "szpinak": {
+      off:  ["ZIELONY", "ZIELONe"],
+      note: { "filet drobiowy grill": "Dziś tylko z sosem grzybowym." },
+      kasa: ["Filet grill ze szpinakiem", "Naleśniki ze szpinakiem (2szt.) (+sałatka)", "Szpinak"],
+      pyszne: ["Filet drobiowy grillowany ze szpinakiem", "Makaron ze szpinakiem i kurczakiem", "Makaron ze szpinakiem i fetą",
+               "Naleśniki ze szpinakiem i kurczakiem", "Naleśniki ze szpinakiem i Fetą"],
+      obiad: ["zielony", "nal-zielone", "fx-zielony-kurczak", "fx-zielony-feta", "fx-nal-kurczak", "fx-nal-feta", "gym-makaron-szpinak"],
+      szukaj: "szpinak"
     },
     "wątróbka": {
       off:  ["wątróbka drobiowa"],
