@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Czwartek", date: "17.12.26" },
+  date: { day: "Piątek", date: "18.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -29,6 +29,8 @@ window.MENU = {
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
+      { name: "zupa grzybowa", price: "16,00", on: true },
+      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: true },
       { name: "krem z selera i sera", price: "16,00", on: false },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
     ],
@@ -37,15 +39,18 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: true },
       { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: false },
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
       { name: "placki z cukinii i ziemniaków", price: "34,00", on: true },
-      { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: true, noSides: true, kasaBezWyboru: true }
+      { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: false, noSides: true, kasaBezWyboru: true }
     ],
-    fish: [],
+    fish: [
+      { name: "miruna parowana w sosie porowym", price: "39,00 **", on: true }
+    ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
     sweet: [],
@@ -59,10 +64,10 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
-      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: false },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true, bezEkranu: "17.12.26" },
+      { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
@@ -95,11 +100,11 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: true, std: true, bezEkranu: "17.12.26" },   // bezEkranu = dziś ukryte tylko na TV
+      { name: "mizeria", on: true, std: true },   // bezEkranu = dziś ukryte tylko na TV
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret", bezEkranu: "17.12.26" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
