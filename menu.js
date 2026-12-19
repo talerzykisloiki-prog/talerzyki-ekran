@@ -10,11 +10,11 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Piątek", date: "18.12.26" },
+  date: { day: "Sobota", date: "19.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "18.12.26", items: ["szpinak", "panierowany"] },
+  brakSkladnika: { date: "19.12.26", items: ["panierowany"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -30,7 +30,7 @@ window.MENU = {
     ],
     soupsVeg: [
       { name: "zupa grzybowa", price: "16,00", on: true },
-      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: true },
+      { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
       { name: "krem z selera i sera", price: "16,00", on: false },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
     ],
@@ -39,9 +39,11 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "chili con carne z jagnięciny", price: "34,00", on: true },
+      { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: true, note: "wersja dla dzieci - pół porcji 26,00" },
+      { name: "chili con carne z jagnięciny", price: "34,00", on: false },
       { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: true, noSides: true, kasaBezWyboru: true },
       { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: true },
+      { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: true },
       { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: false },
       { name: "wątróbka z cebulką", price: "34,00", on: false }
@@ -67,9 +69,9 @@ window.MENU = {
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
-      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: false },
+      { name: "kotlety mielone",             price: "34,-", desc: "Soczyste kotlety mielone z karkówki/kurczaka (2szt)", on: true, tylkoEkran: "19.12.26" },
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: false },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
       { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
@@ -92,7 +94,7 @@ window.MENU = {
     // potem zmiany z dyktowania (tylko na ten dzień). pyszne = nazwa opcji na Pyszne, gdy jest inna.
     sides: [
       { name: "ziemniaki tłuczone", on: false, pyszne: "puree" },
-      { name: "ziemniaczki z koperkiem", on: false, std: true },
+      { name: "ziemniaczki z koperkiem", on: true, std: true },
       { name: "kopytka", on: false },                            // dodane 03.12.2026
       { name: "ryż biały", on: true, std: true },
       { name: "kasza bulgur", on: true, std: true },
