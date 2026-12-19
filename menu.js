@@ -44,6 +44,7 @@ window.MENU = {
       { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: true, noSides: true, kasaBezWyboru: true },
       { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: true },
       { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: true },
+      { name: "żołądki z kaczki", price: "35,00", on: true },
       { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: false },
       { name: "wątróbka z cebulką", price: "34,00", on: false }
