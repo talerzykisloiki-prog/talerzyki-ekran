@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Sobota", date: "19.12.26" },
+  date: { day: "Poniedziałek", date: "21.12.26" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
@@ -29,7 +29,7 @@ window.MENU = {
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
-      { name: "zupa grzybowa", price: "16,00", on: true },
+      { name: "zupa grzybowa", price: "16,00", on: false },
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
       { name: "krem z selera i sera", price: "16,00", on: false },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
@@ -39,22 +39,23 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: true, note: "wersja dla dzieci - pół porcji 26,00" },
+      { name: "stripsy z kurczaka", price: "37,00 *", on: true },   // nowy 21.12.26
+      { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: false, note: "wersja dla dzieci - pół porcji 26,00" },
       { name: "chili con carne z jagnięciny", price: "34,00", on: false },
       { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: true, noSides: true, kasaBezWyboru: true },
-      { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: true },
+      { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: false },
       { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: false },
-      { name: "żołądki z kaczki", price: "35,00", on: true },
-      { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: true },
+      { name: "żołądki z kaczki", price: "35,00", on: false },
+      { name: "potrawka z filetem z kurczaka z zieloną fasolą i marchewką", price: "35,00", on: false },
       { name: "schab pieczony z sosem grzybowym", price: "38,00 *", on: false },
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
-      { name: "placki z cukinii i ziemniaków", price: "34,00", on: true },
+      { name: "placki z cukinii i ziemniaków", price: "34,00", on: false },
       { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: false, noSides: true, kasaBezWyboru: true }
     ],
     fish: [
-      { name: "miruna parowana w sosie porowym", price: "42,00 **", on: true }
+      { name: "miruna parowana w sosie porowym", price: "42,00 **", on: false }
     ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
@@ -69,12 +70,12 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
-      { name: "kotlety mielone z kurczaka *",  price: "37,-", desc: "Soczyste kotlety mielone z fileta z kurczaka (2szt)", on: true, tylkoEkran: "19.12.26" },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
+      { name: "kotlety mielone z kurczaka *",  price: "37,-", desc: "Soczyste kotlety mielone z fileta z kurczaka (2szt)", on: false },   // 21.12: mielone będą później, pytać po 13:00
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
-      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: false },
-      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },
+      { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
+      { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },   // 21.12: będą później, pytać po 13:00
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: false },
       { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta, smażona z cebulką i pieczarkami", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
@@ -105,13 +106,13 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: false, std: true },   // bezEkranu = dziś ukryte tylko na TV
+      { name: "mizeria", on: true, std: true },   // bezEkranu = dziś ukryte tylko na TV
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
-      { name: "surówka z czerwonej kapusty", on: true, std: false, pyszne: "czerwona kapusta" }
+      { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
   },
 
@@ -148,7 +149,7 @@ window.MENU = {
       { name: "mus truskawkowy z panna cottą", price: "12,-", on: false, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
       { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: false },
       { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
-      { name: "makowiec japoński", price: "14,-", on: true },
+      { name: "makowiec japoński", price: "14,-", on: false },
       { name: "sernik z polewą czekoladową", price: "16,-", on: false },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
       { name: "ciasto marchewkowe", price: "20,-", on: false, catalogOnly: true, desc: "" },
