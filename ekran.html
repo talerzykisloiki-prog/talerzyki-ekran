@@ -181,8 +181,10 @@
     const wide = () => [...m.querySelectorAll('.ex li')].some(li => li.offsetWidth > li.parentNode.clientWidth)
                     || ex.scrollWidth > ex.clientWidth + 1
                     || [...m.querySelectorAll('.dish,.box,.gw .cap')].some(d => d.scrollWidth > d.clientWidth + 1);
+    // sufit czcionki (21.12.2026): przy kilku daniach napisy nie puchną ponad zwykły pełny dzień (5-6 dań = ok. 1.25), resztę miejsca dostają odstępy
+    const MAXS = 1.25;
     const best = many => { m.classList.toggle('many', many); set('--gx','0px'); set('--gy','0px');
-      let k = 1.7, e = 1.7;
+      let k = MAXS, e = MAXS;
       for (; k > .7; k -= .01){ set('--s', k.toFixed(2)); e = Math.min(e, k); set('--se', e.toFixed(2));
         // za szeroko (kafelek warzyw wjeżdża pod pasek) -> zmniejszamy tylko dodatki i surówki (12.12.2026)
         while (e > .7 && ex.scrollWidth > ex.clientWidth + 1){ e -= .01; set('--se', e.toFixed(2)); }
@@ -192,7 +194,7 @@
     if (normal < 1.05 && best(true) <= normal) best(false);   // ciasny układ tylko, gdy daje większą czcionkę
     const rows = Math.ceil(m.querySelectorAll('.dish').length / 2), free = Math.max(0, BOTTOM - end());
     const units = rows*2 + 2 + (rows + 1);              // wnętrza kafelków i ramek + odstępy
-    const u = Math.min(free / units, 8);
+    const u = Math.min(free / units, 22);
     set('--gx', u.toFixed(1)+'px'); set('--gy', u.toFixed(1)+'px');
   }
   autosize(); document.fonts && document.fonts.ready.then(autosize); addEventListener('load', autosize);
