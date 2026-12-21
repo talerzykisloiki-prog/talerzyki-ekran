@@ -39,10 +39,11 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "stripsy z kurczaka", price: "37,00 *", on: true },   // nowy 21.12.26
+      { name: "stripsy z kurczaka", price: "37,00 *", on: true },
+      { name: "spaghetti bolognese", price: "30,00", on: true, noSides: true, kasaBezWyboru: true },   // dodane 21.12 jako specjał (do wypełnienia menu)   // nowy 21.12.26
       { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: false, note: "wersja dla dzieci - pół porcji 26,00" },
       { name: "chili con carne z jagnięciny", price: "34,00", on: false },
-      { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: true, noSides: true, kasaBezWyboru: true },
+      { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: false, noSides: true, kasaBezWyboru: true },   // 21.12: shoarmy nie ma
       { name: "kotlety mielone z fileta z kurczaka", price: "37,00 *", on: false },
       { name: "żołądki z kurczaka w sosie koperkowym", price: "35,00", on: false },
       { name: "żołądki z kaczki", price: "35,00", on: false },
@@ -59,7 +60,9 @@ window.MENU = {
     ],
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
-    sweet: [],
+    sweet: [
+      { name: "naleśniki na słodko z czekoladą, twarogiem i prażonym jabłkiem z masłem", short: "naleśniki na słodko", price: "22,00", on: true, noSides: true, kasaBezWyboru: true }   // dodane 21.12
+    ],
     footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
   },
 
