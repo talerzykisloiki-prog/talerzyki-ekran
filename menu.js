@@ -39,7 +39,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "stripsy z kurczaka", price: "37,00 *", on: true },
+      { name: "stripsy z kurczaka", price: "37,00 *", on: false },
       { name: "spaghetti bolognese", price: "30,00", on: true, noSides: true, kasaBezWyboru: true },   // dodane 21.12 jako specjał (do wypełnienia menu)   // nowy 21.12.26
       { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: false, note: "wersja dla dzieci - pół porcji 26,00" },
       { name: "chili con carne z jagnięciny", price: "34,00", on: false },
@@ -76,7 +76,7 @@ window.MENU = {
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
       { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
-      { name: "kotlety mielone z kurczaka",  price: "34,-", desc: "Soczyste kotlety mielone z fileta z kurczaka (2szt)", on: true, tylkoEkran: "21.12.26" },   // 21.12: mielone będą później, pytać po 13:00
+      { name: "kotlety mielone z kurczaka",  price: "34,-", desc: "Soczyste kotlety mielone z fileta z kurczaka (2szt)", on: false, tylkoEkran: "21.12.26" },   // 21.12: mielone będą później, pytać po 13:00
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: false },
