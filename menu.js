@@ -61,7 +61,9 @@ window.MENU = {
     // słodki specjał dnia (osobny nagłówek). short = krótka nazwa do kasy i Pyszne
     sweetTitle: "na słodko",
     sweet: [
-      { name: "naleśniki na słodko z czekoladą, twarogiem i prażonym jabłkiem z masłem", short: "naleśniki na słodko", price: "22,00", on: true, noSides: true, kasaBezWyboru: true }   // dodane 21.12
+      { name: "naleśniki z czekoladą", short: "naleśniki z czekoladą", price: "22,00", on: true, noSides: true, kasaBezWyboru: true },   // 21.12: trzy osobne naleśniki
+      { name: "naleśniki z twarogiem", short: "naleśniki z twarogiem", price: "22,00", on: true, noSides: true, kasaBezWyboru: true },
+      { name: "naleśniki z prażonym jabłkiem z masłem", short: "naleśniki z prażonym jabłkiem", price: "22,00", on: true, noSides: true, kasaBezWyboru: true }
     ],
     footNote: "dania z gwiazdką – przy abonamencie dopłata 5 zł\ndania z dwiema gwiazdkami – przy abonamencie dopłata 10 zł"
   },
