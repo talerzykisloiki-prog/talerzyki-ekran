@@ -29,7 +29,7 @@ window.MENU = {
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
-      { name: "zupa grzybowa", price: "16,00", on: false },
+      { name: "zupa grzybowa", price: "16,00", on: true },
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
       { name: "krem z selera i sera", price: "16,00", on: false },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
