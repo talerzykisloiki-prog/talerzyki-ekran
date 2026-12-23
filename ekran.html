@@ -112,7 +112,15 @@
   .card .more{font-weight:700;color:var(--frame)}
   .card.yellow{background:var(--yellow)} .card.green{background:var(--green)}
 
-  @media (prefers-reduced-motion:reduce){.track,.card .ph img,.wave .ghost,.phead b,.gw img{animation:none}}
+  /* ---------- ozdoba świąteczna (menu.js: deco) - tylko w dniu deco.date ---------- */
+  .xg{position:absolute;left:-64px;top:0;width:100px;height:768px;z-index:4;pointer-events:none}
+  .xl{position:absolute;width:44px;height:44px;margin:-22px;z-index:5;pointer-events:none;border-radius:50%;
+      background:radial-gradient(rgba(255,236,170,.95),rgba(255,205,90,.45) 35%,rgba(255,205,90,0) 70%);animation:glow 3.6s ease-in-out infinite}
+  @keyframes glow{0%,100%{opacity:.15}50%{opacity:.8}}
+  .menu>.xmas{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;visibility:hidden}
+  .xmas img{display:block} .xmas span{font-weight:700;color:#1c5b3d;white-space:nowrap;line-height:1.2}
+
+  @media (prefers-reduced-motion:reduce){.xl{animation:none;opacity:.4}.track,.card .ph img,.wave .ghost,.phead b,.gw img{animation:none}}
 </style>
 </head>
 <body>
@@ -141,12 +149,17 @@
   const extra = !xOn ? '' : `<div class="gw"><img src="img/warzywa-smazone.jpg" alt=""><div class="shade"></div><span class="frame"></span>
       <div class="cap"><small>dobierz do obiadu</small><strong>${esc(X.name).replace(' ','<br>')}</strong><b>+${esc(X.price)}</b></div></div>`;
 
+  // ozdoba świąteczna: girlanda na fali + napis pod dodatkami, tylko gdy deco.date == dzisiejsza data
+  const D = M.deco && M.deco.date === M.date.date ? M.deco : null;
+  const xmas = D ? `<div class="xmas"><img src="img/deco-girlanda.svg" alt=""><span>${esc(D.text)}</span></div>` : '';
+  const garland = D ? `<img class="xg" src="img/deco-pion.svg" alt="">` + [200,490,722].map((y,i)=>`<i class="xl" style="left:${[-12,-18,-7][i]}px;top:${y}px;animation-delay:${-i*1.2}s"></i>`).join('') : '';
+
   let left = `${blobs}<div class="ttl">pozostałe dania obiadowe</div>
     <div class="lead">${esc(M.lunch.intro)}</div>
     <div class="dishes">${paired(on(M.lunch.items)).map(dish).join('')}</div>
     <div class="ex${xOn?' gw-on':''}"><div class="eb">${esc(M.extras.banner)}</div>
       <div class="box a"><div class="h-md">dodatki:</div><ul>${li(M.extras.sides)}</ul></div>
-      <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div>${extra}</div>`;
+      <div class="box b"><div class="h-md">surówki:</div><ul>${li(M.extras.salads)}</ul></div>${extra}</div>${xmas}`;
 
   // ----- pasek -----
   const salads = (M.sections.find(s=>s.id==='salads')||{items:[]}).items;
@@ -167,7 +180,7 @@
   const wave = `<svg class="wave" viewBox="0 0 64 768" preserveAspectRatio="none">
       <path class="ghost" d="M64 0 C10 90 54 190 18 300 C-8 380 40 470 16 560 C0 640 34 710 26 768 L64 768Z"/>
       <path d="M64 0 C30 80 62 180 34 290 C14 370 58 470 36 560 C20 640 50 710 44 768 L64 768Z"/></svg>`;
-  const right = `<aside class="panel">${wave}<div class="dots">${dots}</div>
+  const right = `<aside class="panel">${wave}${D ? garland : `<div class="dots">${dots}</div>`}
       <div class="phead"><b></b><span>${esc(M.ekran.head)}</span><b></b></div>
       <div class="win"><div class="track">${cards}${cards}</div></div></aside>`;
 
@@ -197,7 +210,23 @@
     const u = Math.min(free / units, 22);
     set('--gx', u.toFixed(1)+'px'); set('--gy', u.toFixed(1)+'px');
   }
-  autosize(); document.fonts && document.fonts.ready.then(autosize); addEventListener('load', autosize);
+  // napis z girlandą: przy nieparzystej liczbie dań w pustym polu obok ostatniego, inaczej pod ramką dodatków; gdy miejsca brak, nie pokazujemy (dań nie zmniejszamy)
+  function placeXmas(){
+    const x = document.querySelector('.xmas'); if (!x) return;
+    const at = (l,t,w,h,maxFs) => {
+      const fs = Math.min(maxFs, h*.3), gw = Math.min(w, (h - fs*1.2) * 460/150);
+      Object.assign(x.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px', visibility: 'visible' });
+      x.querySelector('img').style.width = gw + 'px'; x.querySelector('span').style.fontSize = fs + 'px'; };
+    const m = document.querySelector('.menu').getBoundingClientRect(), k = m.width / document.querySelector('.menu').offsetWidth;   // k = skala TV
+    const box = e => { const r = e.getBoundingClientRect(); return { l:(r.left-m.left)/k, t:(r.top-m.top)/k, w:r.width/k, h:r.height/k }; };
+    const ds = document.querySelectorAll('.dishes .dish');
+    if (ds.length % 2 && ds.length > 1){ const c = box(ds[1]), r = box(ds[ds.length-1]); if (r.h >= 60) return at(c.l, r.t, c.w, r.h, 36); }
+    const a = box(document.querySelector('.ex .box.a')), top = a.t + a.h + 8, h = 760 - top;
+    if (h < 50){ x.style.visibility = 'hidden'; return; }
+    at(a.l, top, a.w, h, 27);
+  }
+  const layout = () => { autosize(); placeXmas(); };
+  layout(); document.fonts && document.fonts.ready.then(layout); addEventListener('load', layout);
 
   // tempo: ok. 38 px na sekundę, niezależnie od liczby kart
   requestAnimationFrame(() => { const t = document.querySelector('.track'); t.style.setProperty('--dur', (t.scrollHeight/2/38).toFixed(1)+'s'); });

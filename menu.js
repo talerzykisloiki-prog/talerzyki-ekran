@@ -10,11 +10,14 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Wtorek", date: "22.12.26" },
+  date: { day: "Środa", date: "23.12.26" },
+
+  // świąteczna ozdoba na obrazkach i EKRANIE - tylko gdy deco.date == date.date
+  deco: { date: "23.12.26", text: "Wesołych Świąt!" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "19.12.26", items: ["panierowany"] },
+  brakSkladnika: { date: "23.12.26", items: ["szpinak"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -54,7 +57,7 @@ window.MENU = {
     ],
     mainVeg: [
       { name: "krokiety z pieczarkami i kapustą", price: "34,00", on: true },   // 22.12
-      { name: "krokiety ze szpinakiem i fetą", price: "34,00", on: true },   // 22.12
+      { name: "krokiety ze szpinakiem i fetą", price: "34,00", on: false },   // 23.12: nie ma szpinaku
       { name: "placki z cukinii i ziemniaków", price: "34,00", on: false },
       { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: false, noSides: true, kasaBezWyboru: true }
     ],
@@ -78,7 +81,7 @@ window.MENU = {
     dictate: true,   // rano właścicielka wymienia dania obiadowe, które SĄ; czego nie powiedziała -> on:false (potwierdzamy w pytaniach)
     intro: "każde danie serwujemy z wybranymi dodatkami i surówkami - w cenie dania",
     items: [
-      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: false },
+      { name: "bitka w sosie",               price: "34,-", desc: "Bitki wieprzowe w sosie pieczeniowym", on: true },
       { name: "kotlety mielone z kurczaka",  price: "34,-", desc: "Soczyste kotlety mielone z fileta z kurczaka (2szt)", on: false, tylkoEkran: "21.12.26" },   // 21.12: mielone będą później, pytać po 13:00
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
@@ -156,7 +159,7 @@ window.MENU = {
         desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
       { name: "mus truskawkowy z panna cottą", price: "12,-", on: false, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
       { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: false },
-      { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
+      { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
       { name: "makowiec japoński", price: "14,-", on: false },
       { name: "sernik z polewą czekoladową", price: "16,-", on: false },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
@@ -255,7 +258,7 @@ window.MENU = {
     },
     "szpinak": {
       off:  ["ZIELONY", "ZIELONe"],
-      note: { "filet drobiowy grill": "Dziś tylko z sosem grzybowym." },
+      zamien: { "filet drobiowy grill": [" lub szpinakiem", ""] },
       kasa: ["Filet grill ze szpinakiem", "Naleśniki ze szpinakiem (2szt.) (+sałatka)", "Szpinak"],
       pyszne: ["Filet drobiowy grillowany ze szpinakiem", "Makaron ze szpinakiem i kurczakiem", "Makaron ze szpinakiem i fetą",
                "Naleśniki ze szpinakiem i kurczakiem", "Naleśniki ze szpinakiem i Fetą"],
@@ -287,6 +290,8 @@ window.MENU = {
     const s = (M.skladniki || {})[k]; if (!s) continue;
     for (const d of all) {
       if ((s.off || []).includes(d.name) && d.on !== false) { d.on = false; d.outBy = k; }
+      const z = (s.zamien || {})[d.name];   // [co, na co] w opisie
+      if (z && d.on !== false) { d.desc = (d.desc || '').replace(z[0], z[1]); if (d.ekran) d.ekran = d.ekran.replace(z[0], z[1]); }
       const n = (s.note || {})[d.name];
       if (n && d.on !== false) { d.desc = (d.desc ? d.desc + ' ' : '') + n; if (d.ekran) d.ekran += ' ' + n; }
     }

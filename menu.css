@@ -51,6 +51,11 @@
   .trip .flag{flex:none;width:76px;height:38px;border:2px solid #fff;border-radius:4px}
   .trip .tl{font-family:'Quicksand',sans-serif;font-weight:700;font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:#ffe08a}
   .trip .tc{font-family:'Playfair Display',serif;font-weight:900;font-size:33px;line-height:1.02;letter-spacing:.04em;text-transform:uppercase}
+  /* ozdoba świąteczna (menu.js: deco) - pod tekstem, tylko w dniu deco.date */
+  .spec>.deco{position:absolute;z-index:0;pointer-events:none}
+  .spec>.deco-top{right:0;top:0}
+  .deco-top img{display:block;width:336px;height:auto}
+  .deco-top span{position:absolute;right:248px;top:58px;font-size:34px;font-weight:700;line-height:1.2;letter-spacing:.01em;color:#1c5b3d;white-space:nowrap}
   /* temat dnia, np. czwartkowa podróż kulinarna */
   .theme{font-size:25px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.5;margin:-20px 0 28px}
   .foot{background:var(--cream);font-size:15.5px;font-weight:500;line-height:1.4;padding:10px 22px;margin-top:10px;display:inline-block}
