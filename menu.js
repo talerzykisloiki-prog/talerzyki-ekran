@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Środa", date: "23.12.26" },
+  date: { day: "Poniedziałek", date: "28.12.26" },
 
   // świąteczna ozdoba na obrazkach i EKRANIE - tylko gdy deco.date == date.date
   deco: { date: "23.12.26", text: "Wesołych Świąt!" },
@@ -32,7 +32,7 @@ window.MENU = {
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
-      { name: "zupa grzybowa", price: "16,00", on: true },
+      { name: "zupa grzybowa", price: "16,00", on: false },
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
       { name: "krem z selera i sera", price: "16,00", on: false },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
@@ -42,9 +42,10 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
-      { name: "grillowany filet z kurczaka w sosie czosnkowo-serowym", price: "37,00 *", on: true },   // nowy 22.12.26
+      { name: "pieczony schab w sosie pieczeniowym", price: "35,00", on: true },   // 28.12
+      { name: "grillowany filet z kurczaka w sosie czosnkowo-serowym", price: "37,00 *", on: false },   // nowy 22.12.26
       { name: "stripsy z kurczaka", price: "37,00 *", on: false },
-      { name: "spaghetti bolognese", price: "30,00", on: true, noSides: true, kasaBezWyboru: true },   // dodane 21.12 jako specjał (do wypełnienia menu)   // nowy 21.12.26
+      { name: "spaghetti bolognese", price: "30,00", on: false, noSides: true, kasaBezWyboru: true },   // dodane 21.12 jako specjał (do wypełnienia menu)   // nowy 21.12.26
       { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: false, note: "wersja dla dzieci - pół porcji 26,00" },
       { name: "chili con carne z jagnięciny", price: "34,00", on: false },
       { name: "shoarma drobiowa z ryżem i sałatką ze świeżych warzyw i sosem jogurtowym", price: "38,00", on: false, noSides: true, kasaBezWyboru: true },   // 21.12: shoarmy nie ma
@@ -56,7 +57,8 @@ window.MENU = {
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
-      { name: "krokiety z pieczarkami i kapustą", price: "34,00", on: true },   // 22.12
+      { name: "naleśniki ze szpinakiem, pieczarkami i serem feta", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },   // 28.12
+      { name: "krokiety z pieczarkami i kapustą", price: "34,00", on: false },   // 22.12
       { name: "krokiety ze szpinakiem i fetą", price: "34,00", on: false },   // 23.12: nie ma szpinaku
       { name: "placki z cukinii i ziemniaków", price: "34,00", on: false },
       { name: "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym", price: "34,00", on: false, noSides: true, kasaBezWyboru: true }
@@ -159,7 +161,7 @@ window.MENU = {
         desc: "Bez glutenu, bez cukru i pszenicy. Twaróg, jajka, mąka bezglutenowa, erytrytol, liofilizowane maliny" },
       { name: "mus truskawkowy z panna cottą", price: "12,-", on: false, desc: "Mus truskawkowy (90% truskawek) z panna cottą" },
       { name: "owsiane ciasteczko z suszonymi owocami", price: "10,-", on: false },
-      { name: "CIASTko", price: "7,-", on: true, desc: "Kruche maślane ciastko z dodatkami" },
+      { name: "CIASTko", price: "7,-", on: false, desc: "Kruche maślane ciastko z dodatkami" },
       { name: "makowiec japoński", price: "14,-", on: false },
       { name: "sernik z polewą czekoladową", price: "16,-", on: false },
       // --- z kasy (Na słodko), opisy do potwierdzenia ---
@@ -177,8 +179,10 @@ window.MENU = {
       { name: "Spaghetti bolognese", price: "30,-", on: true,desc: "Z aromatycznym sosem pomidorowym i mielonym mięsem z karkówki, opruszony parmezanem" }
     ]},
     { id: "pierogi", col: "R", title: "pierogowo", ask: true, items: [   // ask: pierogi pytamy, jeśli nie podyktowane
-      { name: "ruskie", price: "32,-", on: false,
+      { name: "ruskie", price: "32,-", on: true,
         desc: "7 szt. pierogów naszego wyrobu z farszem ziemniaczano-serowym pół/pół, z okrasą z cebulki i łyżką kwaśnej śmietany." },
+      { name: "z kapustą i pieczarkami", price: "32,-", on: true,
+        desc: "7 szt. pierogów naszego wyrobu z kapustą i pieczarkami, z okrasą z cebulki." },
       { name: "Z mięsem", price: "34,-", on: false,
         desc: "7 szt. pierogów naszego wyrobu z farszem mięsnym (zapytaj obsługę), z okrasą z cebulki i łyżką kwaśnej śmietany." },
       { name: "SPECJALNE", price: "34,-/36,-", on: false, desc: "Zapytaj obsługę o specjalną ofertę dnia." },
