@@ -42,9 +42,9 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "stripsy z kurczaka", price: "37,00 *", on: true, note: "wersja dla dzieci - pół porcji 26,00" },   // 28.12
       { name: "pieczony schab w sosie pieczeniowym", price: "35,00", on: true },   // 28.12
       { name: "grillowany filet z kurczaka w sosie czosnkowo-serowym", price: "37,00 *", on: false },   // nowy 22.12.26
-      { name: "stripsy z kurczaka", price: "37,00 *", on: false },
       { name: "spaghetti bolognese", price: "30,00", on: false, noSides: true, kasaBezWyboru: true },   // dodane 21.12 jako specjał (do wypełnienia menu)   // nowy 21.12.26
       { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: false, note: "wersja dla dzieci - pół porcji 26,00" },
       { name: "chili con carne z jagnięciny", price: "34,00", on: false },
@@ -57,7 +57,7 @@ window.MENU = {
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
-      { name: "naleśniki ze szpinakiem, pieczarkami i serem feta", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },   // 28.12
+      { name: "naleśniki ze szpinakiem, pieczarkami i serem feta", price: "34,00", on: false, noSides: true, kasaBezWyboru: true },   // 28.12
       { name: "krokiety z pieczarkami i kapustą", price: "34,00", on: false },   // 22.12
       { name: "krokiety ze szpinakiem i fetą", price: "34,00", on: false },   // 23.12: nie ma szpinaku
       { name: "placki z cukinii i ziemniaków", price: "34,00", on: false },
