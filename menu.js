@@ -147,8 +147,8 @@ window.MENU = {
         desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,- *" }
     ]},
     { id: "wraps", col: "L", title: "wrapy", items: [   // dodane 07.12.2026
-      { name: "grill kurczak", price: "32,-", on: true, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
-      { name: "słodkie halloumi", price: "32,-", on: true, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
+      { name: "grill kurczak", price: "32,-", on: false, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
+      { name: "słodkie halloumi", price: "32,-", on: false, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
       { name: "orientalny", price: "34,-", on: false, desc: "Chrupiący kurczak w panierce sezamowej z sosem mango-chilli z warzywami." },
       // 08.12.2026: szarpane domyślnie NIE MA (częściej go brak niż jest). on:true tylko, gdy ktoś napisze, że jest; następnego dnia znów on:false. Nie pytać.
       { name: "szarpane z pieca", price: "34,-", on: false, desc: "Pieczone aromatyczne mięso z karkówki z warzywami i sosem gyrosowym. Łagodny lub na ostro." }
