@@ -128,7 +128,7 @@ window.MENU = {
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
@@ -137,13 +137,13 @@ window.MENU = {
   // ---------- SEKCJE (kolumna L = lewa, R = prawa) ----------
   sections: [
     { id: "salads", col: "L", title: "sałatki", items: [
-      { name: "kurczak klasyk", price: "34,-", on: true,
+      { name: "kurczak klasyk", price: "34,-", on: false,
         desc: "Delikatny grillowany kurczak na miksie świeżych sałat z chrupiącymi warzywami, podawany z sosem ziołowym i jogurtowo-ziołowym." },
-      { name: "Fit Gyros", price: "34,-", on: true,
+      { name: "Fit Gyros", price: "34,-", on: false,
         desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
-      { name: "Hallo halloumi", price: "34,-", on: true,
+      { name: "Hallo halloumi", price: "34,-", on: false,
         desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny." },
-      { name: "Warzywa na gorąco", price: "34,-", on: true,
+      { name: "Warzywa na gorąco", price: "34,-", on: false,
         desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,- *" }
     ]},
     { id: "wraps", col: "L", title: "wrapy", items: [   // dodane 07.12.2026
@@ -305,4 +305,13 @@ window.MENU = {
       if (n && d.on !== false) { d.desc = (d.desc ? d.desc + ' ' : '') + n; if (d.ekran) d.ekran += ' ' + n; }
     }
   }
+})(window.MENU);
+
+// Bez surówki "sałatka ze świeżych warzyw" znika też dopisek "** sałatka + 5,00" przy makaronach (29.12.2026). Wraca sam, gdy on:true.
+(function (M) {
+  const s = M.extras.salads.find(x => x.name === "sałatka ze świeżych warzyw i winegret"), p = M.sections.find(x => x.id === "pasta");
+  if (s && s.on === false && p) { p.foot = ""; p.mark = ""; }
+  // brak wszystkich sałatek = chowamy też kartę "Szukasz sałatki? Mamy!" na EKRANIE
+  const l = M.sections.find(x => x.id === "salads"), t = M.ekran.ticker.find(x => x.id === "salads");
+  if (l && t && !l.items.some(x => x.on !== false)) t.on = false;
 })(window.MENU);
