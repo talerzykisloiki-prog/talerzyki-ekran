@@ -10,7 +10,7 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Poniedziałek", date: "28.12.26" },
+  date: { day: "Wtorek", date: "29.12.26" },
 
   // świąteczna ozdoba na obrazkach i EKRANIE - tylko gdy deco.date == date.date
   deco: { date: "23.12.26", text: "Wesołych Świąt!" },
@@ -32,7 +32,8 @@ window.MENU = {
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
-      { name: "krem paprykowy", price: "16,00", on: true },   // 28.12
+      { name: "krem cukiniowy", price: "16,00", on: true },   // 29.12
+      { name: "krem paprykowy", price: "16,00", on: false },   // 28.12
       { name: "zupa grzybowa", price: "16,00", on: false },
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
       { name: "krem z selera i sera", price: "16,00", on: false },
@@ -43,6 +44,7 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "rolada schabowa z ogórkiem kiszonym i papryką", price: "37,00 *", on: true },   // 29.12
       { name: "stripsy z kurczaka", price: "37,00 *", on: true, note: "wersja dla dzieci - pół porcji 26,00" },   // 28.12
       { name: "pieczony schab w sosie pieczeniowym", price: "35,00", on: true },   // 28.12
       { name: "grillowany filet z kurczaka w sosie czosnkowo-serowym", price: "37,00 *", on: false },   // nowy 22.12.26
@@ -58,6 +60,7 @@ window.MENU = {
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
+      { name: "wegetariańskie kotlety ziemniaczane", price: "28,00", on: true },   // 29.12
       { name: "naleśniki ze szpinakiem i serem feta", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },   // 28.12
       { name: "naleśniki ze szpinakiem, pieczarkami i serem feta", price: "34,00", on: false, noSides: true, kasaBezWyboru: true },   // 28.12
       { name: "krokiety z pieczarkami i kapustą", price: "34,00", on: false },   // 22.12
@@ -121,11 +124,11 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: false, std: true },   // bezEkranu = dziś ukryte tylko na TV
+      { name: "mizeria", on: true, std: true },   // bezEkranu = dziś ukryte tylko na TV
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
