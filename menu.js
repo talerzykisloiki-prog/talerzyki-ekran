@@ -61,7 +61,7 @@ window.MENU = {
     ],
     mainVeg: [
       { name: "wegetariańskie kotlety ziemniaczane", price: "28,00", on: true },   // 29.12
-      { name: "naleśniki ze szpinakiem i serem feta", price: "34,00", on: true, noSides: true, kasaBezWyboru: true },   // 28.12
+      { name: "naleśniki ze szpinakiem i serem feta", price: "34,00", on: false, noSides: true, kasaBezWyboru: true },   // 29.12: nie w specjałach, są w stałym menu (ZIELONe)
       { name: "naleśniki ze szpinakiem, pieczarkami i serem feta", price: "34,00", on: false, noSides: true, kasaBezWyboru: true },   // 28.12
       { name: "krokiety z pieczarkami i kapustą", price: "34,00", on: false },   // 22.12
       { name: "krokiety ze szpinakiem i fetą", price: "34,00", on: false },   // 23.12: nie ma szpinaku
