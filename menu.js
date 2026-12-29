@@ -17,7 +17,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "23.12.26", items: ["szpinak"] },
+  brakSkladnika: { date: "29.12.26", items: ["szpinak"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -32,7 +32,7 @@ window.MENU = {
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
-      { name: "krem cukiniowy", price: "16,00", on: true },   // 29.12
+      { name: "krem cukiniowy", price: "16,00", on: false },   // 29.12, skończył się tego dnia
       { name: "krem paprykowy", price: "16,00", on: false },   // 28.12
       { name: "zupa grzybowa", price: "16,00", on: false },
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
