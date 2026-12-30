@@ -10,14 +10,14 @@
 //  Stan wyjściowy = kopia "strona www obiad i specjały" (Canva DAHFFcFii4M) z 01.12.2026.
 // ============================================================
 window.MENU = {
-  date: { day: "Wtorek", date: "29.12.26" },
+  date: { day: "Środa", date: "30.12.26" },
 
   // świąteczna ozdoba na obrazkach i EKRANIE - tylko gdy deco.date == date.date
   deco: { date: "23.12.26", text: "Wesołych Świąt!" },
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "29.12.26", items: ["szpinak"] },
+  brakSkladnika: { date: "30.12.26", items: [] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -28,15 +28,17 @@ window.MENU = {
     // soupSeasonTop = data, w której zupa sezonowa idzie na samą górę listy zup
     soupSeasonTop: "15.12.26",
     soupsMeat: [
+      { name: "zupa gulaszowa", price: "16,00", on: true },   // 30.12
+      { name: "zupa ogórkowa", price: "16,00", on: true },   // 30.12
       { name: "barszcz ukraiński na wywarze drobiowym", price: "16,00", on: false },
       { name: "zupa cieciorkowa z białą kiełbasą", price: "16,00", on: false }
     ],
     soupsVeg: [
+      { name: "krem z selera i sera", price: "16,00", on: true },   // 30.12
       { name: "krem cukiniowy", price: "16,00", on: false },   // 29.12, skończył się tego dnia
       { name: "krem paprykowy", price: "16,00", on: false },   // 28.12
       { name: "zupa grzybowa", price: "16,00", on: false },
       { name: "krem dyniowy z mlekiem kokosowym i nutą imbiru", price: "16,00", on: false },
-      { name: "krem z selera i sera", price: "16,00", on: false },
       { name: "krem pomidorowy z mozzarellą i świeżą bazylią", price: "16,00", on: false }
     ],
     soupSeason: [
@@ -44,9 +46,10 @@ window.MENU = {
     ],
     mainNote: "dodatki w cenie dania - wybierasz dowolnie",
     mainMeat: [
+      { name: "pulpeciki wołowe w sosie własnym", price: "38,00 *", on: true },   // 30.12
       { name: "rolada schabowa z ogórkiem kiszonym i papryką", price: "37,00 *", on: true },   // 29.12
       { name: "stripsy z kurczaka", price: "37,00 *", on: true, note: "wersja dla dzieci - pół porcji 26,00" },   // 28.12
-      { name: "pieczony schab w sosie pieczeniowym", price: "35,00", on: true },   // 28.12
+      { name: "pieczony schab w sosie pieczeniowym", price: "35,00", on: false },   // 28.12
       { name: "grillowany filet z kurczaka w sosie czosnkowo-serowym", price: "37,00 *", on: false },   // nowy 22.12.26
       { name: "spaghetti bolognese", price: "30,00", on: false, noSides: true, kasaBezWyboru: true },   // dodane 21.12 jako specjał (do wypełnienia menu)   // nowy 21.12.26
       { name: "nuggetsy z kurczaka z sosem jogurtowym", price: "37,00 *", on: false, note: "wersja dla dzieci - pół porcji 26,00" },
@@ -60,6 +63,7 @@ window.MENU = {
       { name: "wątróbka z cebulką", price: "34,00", on: false }
     ],
     mainVeg: [
+      { name: "steki z selera w chrupiącej panierce", price: "34,00", on: true },   // 30.12
       { name: "wegetariańskie kotlety ziemniaczane", price: "28,00", on: true },   // 29.12
       { name: "naleśniki ze szpinakiem i serem feta", price: "34,00", on: false, noSides: true, kasaBezWyboru: true },   // 29.12: nie w specjałach, są w stałym menu (ZIELONe)
       { name: "naleśniki ze szpinakiem, pieczarkami i serem feta", price: "34,00", on: false, noSides: true, kasaBezWyboru: true },   // 28.12
@@ -93,7 +97,7 @@ window.MENU = {
       { name: "filet drobiowy grill",        price: "36,-", desc: "Filet drobiowy grillowany z sosem grzybowym lub szpinakiem", on: true },
       { name: "panierowany *",               price: "38,-", desc: "Pierś z kurczaka panierowana w bułce tartej", on: true },
       { name: "klopsiki drobiowo-cukiniowe", price: "36,-", desc: "Ze świeżo zmielonego fileta z kurczaka z dodatkiem tartej cukinii, polane delikatnym sosem koperkowym", on: true },
-      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: false },   // 21.12: będą później, pytać po 13:00
+      { name: "gołąbki z sosem pomidorowym", price: "36,-", desc: "Farsz z mięsa z karkówki z ryżem (2szt) zawinięte w liście młodej kapusty", on: true },   // 21.12: będą później, pytać po 13:00
       { name: "schabowy *",                  price: "38,-", desc: "Schab wieprzowy panierowany, smażony na smalcu", on: true },
       { name: "wątróbka drobiowa",           price: "34,-", desc: "Z kurczaka, soczysta, smażona z cebulką i pieczarkami", on: false },
       // --- z kasy Dotykačka, nie ma na www (opis i cenę do potwierdzenia) ---
@@ -124,11 +128,11 @@ window.MENU = {
     ],
     salads: [
       { name: "buraczki z cebulką", on: true, std: true },
-      { name: "mizeria", on: false, std: true },   // bezEkranu = dziś ukryte tylko na TV
+      { name: "mizeria", on: true, std: true },   // bezEkranu = dziś ukryte tylko na TV
       { name: "marchewka z jabłkiem i selerem", on: false, std: false },
       { name: "kapusta kiszona", on: true, std: true },          // w "surówka 2" opcja nazywa się "kapusta kiszone"
       { name: "ogórki kiszone", on: true, std: true },
-      { name: "sałatka ze świeżych warzyw i winegret", on: false, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
+      { name: "sałatka ze świeżych warzyw i winegret", on: true, std: true, pyszne: "sałatka z pekińskiej, lodowej i świeżymi warzywami z winegret" },
       { name: "biała kapusta z marchewką", on: true, std: true },
       { name: "surówka z czerwonej kapusty", on: false, std: false, pyszne: "czerwona kapusta" }
     ]
@@ -137,18 +141,18 @@ window.MENU = {
   // ---------- SEKCJE (kolumna L = lewa, R = prawa) ----------
   sections: [
     { id: "salads", col: "L", title: "sałatki", items: [
-      { name: "kurczak klasyk", price: "34,-", on: false,
+      { name: "kurczak klasyk", price: "34,-", on: true,
         desc: "Delikatny grillowany kurczak na miksie świeżych sałat z chrupiącymi warzywami, podawany z sosem ziołowym i jogurtowo-ziołowym." },
-      { name: "Fit Gyros", price: "34,-", on: false,
+      { name: "Fit Gyros", price: "34,-", on: true,
         desc: "Lekka i sycąca sałatka z grillowanym kurczakiem, do tego mix sałat, świeże warzywa, gorący ryż, lekki sos gyrosowy i winegret." },
-      { name: "Hallo halloumi", price: "34,-", on: false,
+      { name: "Hallo halloumi", price: "34,-", on: true,
         desc: "Wytrawno-słodka sałatka z serem halloumi w wersji sezonowej z owocami i warzywami. Do tego miksy sałat i dressing na bazie sosu z żurawiny." },
-      { name: "Warzywa na gorąco", price: "34,-", on: false,
+      { name: "Warzywa na gorąco", price: "34,-", on: true,
         desc: "W roli głównej pieczone warzywa: cukinia, papryka, marchewka, pieczarki skropione oliwą ziołową. Z kurczakiem 38,- *" }
     ]},
     { id: "wraps", col: "L", title: "wrapy", items: [   // dodane 07.12.2026
-      { name: "grill kurczak", price: "32,-", on: false, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
-      { name: "słodkie halloumi", price: "32,-", on: false, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
+      { name: "grill kurczak", price: "32,-", on: true, desc: "Grillowany filet z kurczaka z warzywami z sosem ziołowo-jogurtowym." },
+      { name: "słodkie halloumi", price: "32,-", on: true, desc: "Podsmażone halloumi, z warzywami, sosem żurawinowym i owocami granatu." },
       { name: "orientalny", price: "34,-", on: false, desc: "Chrupiący kurczak w panierce sezamowej z sosem mango-chilli z warzywami." },
       // 08.12.2026: szarpane domyślnie NIE MA (częściej go brak niż jest). on:true tylko, gdy ktoś napisze, że jest; następnego dnia znów on:false. Nie pytać.
       { name: "szarpane z pieca", price: "34,-", on: false, desc: "Pieczone aromatyczne mięso z karkówki z warzywami i sosem gyrosowym. Łagodny lub na ostro." }
