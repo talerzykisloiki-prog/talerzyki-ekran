@@ -17,7 +17,7 @@ window.MENU = {
 
   // ---------- TRYB 2: BRAK SKŁADNIKA DZIŚ ("nie ma kurczaka z grilla") ----------
   //  items = klucze z `skladniki` (na dole pliku). Działa TYLKO gdy date == date.date (jutro samo wraca).
-  brakSkladnika: { date: "30.12.26", items: ["bitka"] },
+  brakSkladnika: { date: "30.12.26", items: ["bitka", "makaron"] },
 
   // ---------- SPECJAŁY DNIA ----------  (noSides: true = "bez dodatków" w aplikacji Obiad do biura, np. naleśniki)
   specials: {
@@ -230,6 +230,13 @@ window.MENU = {
   //  szukaj = słowa: specjały z tym w nazwie -> pytamy
   //  Panierowany i schabowy to OSOBNE mięso - nie należą do "kurczak grillowany".
   skladniki: {
+    "makaron": {   // 30.12: cała sekcja makarony; naleśniki, pierogi, konjac i słoik "Makaron" nie ruszamy
+      off:  ["ZIELONY", "beżowy", "Spaghetti bolognese", "spaghetti bolognese", "makaron strozzapreti z wegetariańską kiełbaską i sosem serowym"],
+      kasa: ["Makaron Zielony", "Makaron w sosie grzybowym z Kurczakiem", "Makaron w sosie grzybowym Vege", "Spaghetti Bolognese"],
+      pyszne: ["Makaron ze szpinakiem i kurczakiem", "Makaron ze szpinakiem i fetą", "Makaron w sosie grzybowym i grillowanym kurczakiem", "Makaron w sosie grzybowym wege", "Spaghetti bolognese"],
+      obiad: ["zielony", "bezowy", "bolognese", "fx-bolognese", "fx-zielony-kurczak", "fx-zielony-feta", "fx-bezowy", "fx-bezowy-kurczak", "gym-makaron-szpinak"],
+      szukaj: "makaron"
+    },
     "kurczak grillowany": {
       off:  ["filet drobiowy grill", "kurczak klasyk", "Fit Gyros", "grill kurczak"],
       note: { "ZIELONY": "Dziś tylko z fetą.", "beżowy": "Dziś bez kurczaka.", "ZIELONe": "Dziś tylko z fetą.", "Warzywa na gorąco": "Dziś bez wersji z kurczakiem." },
